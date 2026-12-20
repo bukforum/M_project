@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#13291f" />
+<meta name="description" content="북한산 포럼 - 마산중·마산고 수도권 동창생들의 주말 산행 모임" />
+<title>북한산 포럼</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --pine: #1e4031;
+    --deep: #13291f;
+    --ink: #1b2420;
+    --muted: #5d6a63;
+    --line: #e2e6e3;
+    --soft: #f3f6f4;
+    --accent: #d1406f;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  body {
+    margin: 0;
+    background: #fff;
+    color: var(--ink);
+    font: 16px/1.6 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+    word-break: keep-all;
+  }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  img { display: block; max-width: 100%; }
+
+  /* ── 헤더 ── */
+  header { position: sticky; top: 0; z-index: 20; background: var(--deep); color: #fff; }
+  .bar {
+    max-width: 1100px; margin: 0 auto; padding: 14px 20px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px;
+  }
+  .brand { color: #fff; text-decoration: none; }
+  .brand h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+  .brand span { font-size: 13px; color: rgba(255,255,255,.7); }
+  nav.menu { display: flex; flex-wrap: wrap; gap: 4px; }
+  nav.menu a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
+    border-radius: 999px; color: rgba(255,255,255,.85); font-weight: 600; text-decoration: none;
+  }
+  nav.menu a:hover { color: #fff; background: rgba(255,255,255,.08); }
+  nav.menu a.active { color: #fff; background: var(--pine); box-shadow: inset 0 -2px 0 var(--accent); }
+
+  footer { background: var(--deep); color: rgba(255,255,255,.7); font-size: 14px; }
+  footer div { max-width: 1100px; margin: 0 auto; padding: 28px 20px; }
+
+  /* ── 공통 ── */
+  main.page { max-width: 1100px; margin: 0 auto; padding: 56px 20px 80px; }
+  .title { margin: 0 0 8px; font-size: clamp(28px, 4vw, 40px); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+  .lead { margin: 0 0 32px; font-size: 17px; color: var(--muted); }
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px;
+    box-shadow: 0 1px 2px rgba(19,41,31,.04);
+  }
+  .card h3 { margin: 0 0 6px; font-size: 20px; font-weight: 700; }
+  .card p { margin: 0 0 14px; color: var(--muted); }
+  .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .video {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 16px;
+    border-radius: 999px; background: var(--soft); color: var(--pine); font-weight: 700; font-size: 15px;
+    text-decoration: none; transition: background .15s, color .15s;
+  }
+  .video::before { content: "▶"; font-size: 10px; color: var(--accent); }
+  .video:hover { background: var(--pine); color: #fff; }
+  .video:hover::before { color: #fff; }
+  .photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; background: var(--soft); }
+  .sub { font-size: 22px; margin: 0 0 16px; }
+
+  /* ── 원정 탭 ── */
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 12px; }
+  .tabs a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--ink); font-weight: 700; text-decoration: none;
+  }
+  .tabs a.active { background: var(--pine); border-color: var(--pine); color: #fff; }
+  .note { margin: 0 0 32px; font-size: 14px; color: var(--muted); }
+  .steps { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 12px; }
+  .steps li {
+    display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; align-items: start;
+    padding: 18px 20px; border-radius: 14px; background: var(--soft);
+  }
+  .steps b {
+    display: grid; place-items: center; height: 64px; border-radius: 12px; background: var(--pine);
+    color: #fff; font-size: 14px; line-height: 1.2; text-align: center;
+  }
+  .steps h4 { margin: 0 0 4px; font-size: 18px; }
+  .steps p { margin: 0 0 10px; color: var(--muted); }
+  .steps .video { background: #fff; }
+  .soon {
+    display: inline-block; padding: 6px 14px; border-radius: 999px; border: 1px dashed var(--muted);
+    color: var(--muted); font-weight: 700; font-size: 14px;
+  }
+  .event { display: grid; gap: 24px; margin-top: 24px; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
+  @media (max-width: 760px) { .event { grid-template-columns: minmax(0, 1fr); } }
+
+  /* ── 홈 슬라이드쇼 ── */
+  .show {
+    position: relative; height: min(76vh, 680px); min-height: 420px;
+    background: var(--deep); color: #fff; overflow: hidden;
+  }
+  .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; }
+  .slide.on { opacity: 1; }
+  .slide > img, .slide > svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .slide > img { transform: scale(1.06); transition: transform 7s ease-out; }
+  .slide.on > img { transform: scale(1); }
+  .slide::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(19,41,31,0) 40%, rgba(19,41,31,.88) 100%);
+  }
+  .cap {
+    position: absolute; z-index: 2; left: 0; right: 0; bottom: 0;
+    max-width: 1100px; margin: 0 auto; padding: 0 20px 76px;
+  }
+  .cap small { display: block; font-size: 14px; font-weight: 700; letter-spacing: .08em; color: rgba(255,255,255,.75); }
+  .cap h2 {
+    margin: 4px 0 8px; font-size: clamp(40px, 8vw, 72px); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em;
+  }
+  .cap h2 em { font-style: normal; font-size: .38em; font-weight: 700; margin-left: 12px; color: rgba(255,255,255,.8); letter-spacing: 0; }
+  .cap p { margin: 0; max-width: 34em; font-size: 17px; color: rgba(255,255,255,.9); }
+  .ctrl {
+    position: absolute; z-index: 3; left: 0; right: 0; bottom: 24px;
+    max-width: 1100px; margin: 0 auto; padding: 0 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .dots { display: flex; gap: 6px; flex-wrap: wrap; }
+  .dots button {
+    width: 44px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer;
+    display: grid; place-items: center;
+  }
+  .dots button::before {
+    content: ""; display: block; width: 28px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.35);
+    transition: background .2s;
+  }
+  .dots button[aria-current="true"]::before { background: #fff; }
+  .arrows { margin-left: auto; display: flex; gap: 8px; }
+  .arrows button {
+    width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4);
+    background: rgba(19,41,31,.35); color: #fff; font-size: 18px; cursor: pointer;
+  }
+  .arrows button:hover { background: rgba(255,255,255,.15); }
+  .intro { margin: 0; max-width: 40em; font-size: 18px; }
+  .intro strong { color: var(--accent); }
+
+  @media (max-width: 600px) {
+    .cap { padding-bottom: 72px; }
+    .cap p { font-size: 15px; }
+    .arrows { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<noscript>이 사이트를 보려면 JavaScript를 켜 주세요.</noscript>
+
+<header>
+  <div class="bar">
+    <a class="brand" href="#/">
+      <h1>북한산 포럼</h1>
+      <span>마산중·마산고 수도권 동창 산행 모임</span>
+    </a>
+    <nav class="menu" aria-label="주 메뉴">
+      <a href="#/" data-nav="home">Home</a>
+      <a href="#/bb" data-nav="bb">포럼</a>
+      <a href="#/aa" data-nav="aa">원정</a>
+      <a href="#/cc" data-nav="cc">행사</a>
+    </nav>
+  </div>
+</header>
+
+<div id="view"></div>
+
+<footer><div>북한산 포럼 · 2002년부터 이어온 토요일 산행 모임</div></footer>
+
+<script>
+/* ================================================================
+   ✏️ 내용 고치는 곳 — 아래 목록의 글자만 바꾸면 사이트에 바로 반영돼요.
+   ================================================================ */
+
+// 홈 슬라이드쇼: 사진은 peaks 폴더에 아래 photo 이름으로 넣으면 자동으로 나와요.
+// 사진이 없으면 산 그림 카드로 보여 줘요.
+const PEAKS = [
+  { name: "사모바위", height: "",       photo: "peaks/samobawi.jpg",    text: "비봉능선 위 큰 바위. 조선 관리의 모자 ‘사모’를 닮아 붙은 이름이에요.", shape: "rock",  sky: ["#f6d7b0", "#e9a07a"] },
+  { name: "문수봉",   height: "727m",   photo: "peaks/munsubong.jpg",   text: "비봉능선과 의상능선이 만나는 기암 봉우리.",                       shape: "crags", sky: ["#cfe3ee", "#8fb7cf"] },
+  { name: "인수봉",   height: "810.5m", photo: "peaks/insubong.jpg",    text: "매끈한 화강암 벽으로 이름난 암벽 등반의 명소.",                     shape: "dome",  sky: ["#dfe8f0", "#a9bfd4"] },
+  { name: "백운대",   height: "836.5m", photo: "peaks/baegundae.jpg",   text: "북한산의 최고봉. 정상에 서면 서울이 한눈에 들어와요.",              shape: "peak",  sky: ["#f3c9a5", "#c98a8f"] },
+  { name: "족두리봉", height: "367.3m", photo: "peaks/jokduribong.jpg", text: "북한산 가장 남서쪽 봉우리. 족두리를 쓴 모습이라 붙은 이름이에요.",  shape: "knob",  sky: ["#e6eedc", "#b4c9a3"] },
+  { name: "노적봉",   height: "715.5m", photo: "peaks/nojeokbong.jpg",  text: "곡식 더미 ‘노적가리’를 닮은 둥근 봉우리.",                       shape: "heap",  sky: ["#e9dcef", "#b49cc4"] },
+];
+const SLIDE_SECONDS = 6;
+
+const TRIPS_KR = [
+  { title: "한라산 트래킹", videos: [["한라산", "https://www.youtube.com/watch?v=bIyJmbZ80pE&t=132s"]] },
+  { title: "지리산 10차 종주", desc: "70대 10명이 3일에 걸쳐 구례에서 성삼재, 천왕봉, 대원사까지 종주",
+    videos: [["지리산 day1", "https://www.youtube.com/watch?v=GUPHTqtcsjQ"],
+             ["지리산 day2", "https://www.youtube.com/watch?v=sz12Wa-ayEE"],
+             ["지리산 day3", "https://www.youtube.com/watch?v=trPoZUKdv7U&t=570s"]] },
+  { title: "북한산", videos: [["보토 고개", "https://www.youtube.com/watch?v=eiTpQwK1ARI&t=2s"],
+                             ["북한산 남쪽 능선", "https://www.youtube.com/watch?v=KFcP62u5FzQ"]] },
+  { title: "북악산", videos: [["북악 과 삼청동", "https://www.youtube.com/watch?v=YhzoDevdr88"]] },
+];
+
+const KOHECHI_DAYS = [
+  { tag: "day1", name: "미즈가미네 구간", route: "이토군 고야조-고야산 에서 요시노군 노세가와라-기타이마니시 까지", url: "https://youtu.be/weYfIMuNkxA" },
+  { tag: "day2", name: "오바코 구간", route: "요시노군 노세가와라-기타이마니시 에서 요시노군 도쓰카와무라-이모제 까지", url: "https://youtu.be/_-J0P70-7ng" },
+  { tag: "day3", name: "미우라 구간", route: "요시노군 도쓰카와무라-이모제 에서 요시노군 도쓰카와무라-히라다니 까지", url: "https://youtu.be/rNspOEwwwyU" },
+  { tag: "day4", name: "하테나시 구간", route: "요시노군 도쓰카와무라-히라다니 에서 다나베시-혼구초카와유 까지", url: "https://youtu.be/fcs772I2dAA" },
+];
+
+/* ================================================================
+   아래부터는 화면을 그리는 코드예요.
+   ================================================================ */
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const video = (label, url) => `<a class="video" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
+
+// ── 사진이 없을 때 보여 줄 산 그림 ──
+function rand(seed) { return () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646; }
+function ridge(r, y, amp, n) {
+  let d = `M0 600 L0 ${y}`;
+  for (let i = 1; i <= n; i++) d += ` L${(1200 * i) / n} ${y - r() * amp}`;
+  return d + " L1200 600 Z";
+}
+function mainShape(shape) {
+  switch (shape) {
+    case "dome":  return "M380 600 L430 330 C470 150 650 120 720 260 C760 340 790 450 820 600 Z";
+    case "peak":  return "M360 600 L520 300 L600 170 L640 200 L690 150 L780 330 L900 600 Z";
+    case "rock":  return "M200 600 L330 470 L520 430 L740 450 L1000 600 Z M560 440 L575 340 C590 300 690 300 705 340 L715 445 Z";
+    case "crags": return "M300 600 L420 380 L470 300 L500 330 L540 220 L580 260 L620 190 L660 280 L700 250 L760 360 L900 600 Z";
+    case "knob":  return "M280 600 L440 470 C470 400 520 330 600 330 C680 330 720 390 760 470 L940 600 Z";
+    default:      return "M320 600 L460 380 C520 270 700 260 760 370 L900 600 Z";
+  }
+}
+function art(p, i) {
+  const r = rand(97 + i * 131);
+  const [a, b] = p.sky;
+  return `<svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="sky${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>
+    <rect width="1200" height="600" fill="url(#sky${i})"/>
+    <circle cx="${880 + r() * 180}" cy="${120 + r() * 60}" r="46" fill="#fff" opacity=".55"/>
+    <path d="${ridge(r, 380, 90, 9)}" fill="#6f8f86" opacity=".45"/>
+    <path d="${mainShape(p.shape)}" fill="#2f5446"/>
+    <path d="${ridge(r, 470, 70, 12)}" fill="#1e4031"/>
+    <path d="${ridge(r, 540, 40, 16)}" fill="#13291f"/>
+  </svg>`;
+}
+
+// ── 페이지들 ──
+function home() {
+  const slides = PEAKS.map((p, i) => `
+    <div class="slide${i === 0 ? " on" : ""}" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${PEAKS.length}: ${esc(p.name)}">
+      ${art(p, i)}
+      <img src="${esc(p.photo)}" alt="${esc(p.name)}" ${i === 0 ? "" : 'loading="lazy"'} onerror="this.remove()" />
+      <div class="cap">
+        <small>북한산의 봉우리</small>
+        <h2>${esc(p.name)}${p.height ? `<em>${esc(p.height)}</em>` : ""}</h2>
+        <p>${esc(p.text)}</p>
+      </div>
+    </div>`).join("");
+  const dots = PEAKS.map((p, i) => `<button type="button" aria-label="${esc(p.name)} 보기" aria-current="${i === 0}"></button>`).join("");
+  return `
+    <section class="show" aria-roledescription="carousel" aria-label="북한산 봉우리 슬라이드쇼">
+      ${slides}
+      <div class="ctrl">
+        <div class="dots">${dots}</div>
+        <div class="arrows">
+          <button type="button" data-step="-1" aria-label="이전 봉우리">‹</button>
+          <button type="button" data-pause aria-label="일시 정지">❚❚</button>
+          <button type="button" data-step="1" aria-label="다음 봉우리">›</button>
+        </div>
+      </div>
+    </section>
+    <main class="page">
+      <h2 class="title">주말 산행 모임</h2>
+      <p class="lead">마산중, 마산고등학교 졸업생 중 수도권에 거주하는 모든 동창생들의 주말(토요일) 산행 모임으로 2002년도 출발하였습니다.</p>
+      <p class="intro">현재는 각기 다른 여러 친구들의 <strong>즐거운 산행 장소</strong>가 되고 있습니다.</p>
+    </main>`;
+}
+
+function forum() {
+  return `<main class="page">
+    <h2 class="title">북한산 포럼</h2>
+    <p class="lead">주말에는 주로 북한산 산행으로</p>
+    <div class="grid">
+      ${["Mt_2", "Mt_3", "Mt_4"].map((n) => `<img class="photo" src="images/${n}.jpg" alt="북한산 산행" loading="lazy" />`).join("")}
+    </div>
+  </main>`;
+}
+
+function trips(tab) {
+  const domestic = `
+    <h3 class="sub">국내 원정</h3>
+    <div class="grid">
+      ${TRIPS_KR.map((t) => `<section class="card"><h3>${esc(t.title)}</h3>${t.desc ? `<p>${esc(t.desc)}</p>` : ""}
+        <div class="links">${t.videos.map(([l, u]) => video(l, u)).join("")}</div></section>`).join("")}
+    </div>`;
+  const abroad = `
+    <h3 class="sub">해외 원정</h3>
+    <section class="card">
+      <h3>일본 구마노고도 고헤치 트래킹</h3>
+      <p>고야산과 구마노 혼구 다이샤를 잇는 참배길 65km가 넘는 경로를 따라 1000m가 넘는 고개 네 곳을 4일(4월18~19일)에 걸쳐 넘다</p>
+      <ol class="steps">
+        ${KOHECHI_DAYS.map((d) => `<li><b>${d.tag}</b><div><h4>${esc(d.name)}</h4><p>${esc(d.route)}</p>${video("고헤치 " + d.tag, d.url)}</div></li>`).join("")}
+        <li><b>전체</b><div><h4>전구간</h4><p>전영우 교수 촬영,편집.</p><span class="soon">영상 준비 중</span></div></li>
+      </ol>
+    </section>`;
+  return `<main class="page">
+    <h2 class="title">원정</h2>
+    <nav class="tabs" aria-label="원정 구분">
+      <a href="#/aa/aaa" class="${tab === "aaa" ? "active" : ""}">국내 원정 사이트</a>
+      <a href="#/aa/aab" class="${tab === "aab" ? "active" : ""}">해외 원정 사이트</a>
+    </nav>
+    <p class="note">코로나(Covid-19) 이후 - 이전의 자료 유실</p>
+    ${tab === "aab" ? abroad : domestic}
+  </main>`;
+}
+
+function events() {
+  return `<main class="page">
+    <h2 class="title">행사</h2>
+    <div class="event">
+      <img class="photo" src="images/Mt_10.jpg" alt="캠프파이어" loading="lazy" />
+      <section class="card">
+        <h3>마산중 행사</h3>
+        <p>2023 4월 둘레길 걷기, 남양주 양수리 마현(제상철관장) 으로 1차 행사를 하다</p>
+        <p>의견 수렴 결과 더 이상 이와 같은 영상은 공개 하지 않습니다</p>
+        ${video("행사-비디오", "https://youtu.be/dgx4Ur0AnA4")}
+      </section>
+    </div>
+  </main>`;
+}
+
+function notFound() {
+  return `<main class="page"><h2 class="title">404</h2><p class="lead">찾는 페이지가 없습니다.</p><a href="#/">홈으로 돌아가기</a></main>`;
+}
+
+// ── 슬라이드쇼 동작 ──
+let timer = null;
+function startShow() {
+  const root = document.querySelector(".show");
+  if (!root) return;
+  const slides = [...root.querySelectorAll(".slide")];
+  const dots = [...root.querySelectorAll(".dots button")];
+  const pauseBtn = root.querySelector("[data-pause]");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let cur = 0, paused = still;
+
+  const go = (n) => {
+    cur = (n + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle("on", i === cur));
+    dots.forEach((d, i) => d.setAttribute("aria-current", String(i === cur)));
+  };
+  const tick = () => { if (!paused && !document.hidden) go(cur + 1); };
+  const setPaused = (v) => {
+    paused = v;
+    pauseBtn.textContent = v ? "▶" : "❚❚";
+    pauseBtn.setAttribute("aria-label", v ? "다시 재생" : "일시 정지");
+  };
+  setPaused(paused);
+  timer = setInterval(tick, SLIDE_SECONDS * 1000);
+
+  dots.forEach((d, i) => d.addEventListener("click", () => go(i)));
+  root.querySelectorAll("[data-step]").forEach((b) => b.addEventListener("click", () => go(cur + Number(b.dataset.step))));
+  pauseBtn.addEventListener("click", () => setPaused(!paused));
+
+  // 휴대폰에서 옆으로 밀어 넘기기
+  let x0 = null;
+  root.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  root.addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+}
+
+// ── 주소(#/...)에 따라 페이지 바꾸기 ──
+function render() {
+  clearInterval(timer);
+  const path = (location.hash.replace(/^#/, "") || "/").toLowerCase();
+  let html, nav;
+  if (path === "/" || path === "") { html = home(); nav = "home"; }
+  else if (path === "/bb") { html = forum(); nav = "bb"; }
+  else if (path === "/aa" || path === "/aa/aaa") { html = trips("aaa"); nav = "aa"; }
+  else if (path === "/aa/aab") { html = trips("aab"); nav = "aa"; }
+  else if (path === "/cc") { html = events(); nav = "cc"; }
+  else { html = notFound(); nav = ""; }
+  document.getElementById("view").innerHTML = html;
+  document.querySelectorAll("nav.menu a").forEach((a) => {
+    const on = a.dataset.nav === nav;
+    a.classList.toggle("active", on);
+    if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  window.scrollTo(0, 0);
+  if (nav === "home") startShow();
+}
+window.addEventListener("hashchange", render);
+render();
+</script>
+</body>
+</html>

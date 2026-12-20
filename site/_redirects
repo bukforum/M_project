@@ -1,0 +1,5 @@
+/bb      /#/bb      301
+/aa      /#/aa      301
+/aa/*   /#/aa/:splat  301
+/cc      /#/cc      301
+/*       /index.html  200
