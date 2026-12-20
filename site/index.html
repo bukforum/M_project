@@ -103,57 +103,46 @@
   @media (max-width: 760px) { .event { grid-template-columns: minmax(0, 1fr); } }
 
   /* ── 홈 슬라이드쇼 ── */
+  /* 넓은 화면: 사진은 자르지 않고 오른쪽에, 자막은 왼쪽에 */
   .show {
-    position: relative; height: min(76vh, 680px); min-height: 420px;
+    --pw: min(60vw, 101vh, 900px); --side: max(20px, calc(50% - 700px));
+    position: relative; height: calc(var(--pw) * .75);
     background: var(--deep); color: #fff; overflow: hidden;
   }
   .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; }
   .slide.on { opacity: 1; }
-  .slide > img, .slide > svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .slide > img { transform: scale(1.06); transition: transform 7s ease-out; }
-  .slide.on > img { transform: scale(1); }
-  .slide::after {
-    content: ""; position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgba(19,41,31,0) 40%, rgba(19,41,31,.88) 100%);
-  }
-  .cap {
-    position: absolute; z-index: 2; left: 0; right: 0; bottom: 0;
-    max-width: 1100px; margin: 0 auto; padding: 0 20px 76px;
-  }
-  .cap small { display: block; font-size: 14px; font-weight: 700; letter-spacing: .08em; color: rgba(255,255,255,.75); }
-  .cap h2 {
-    margin: 4px 0 8px; font-size: clamp(40px, 8vw, 72px); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em;
-  }
-  .cap h2 em { font-style: normal; font-size: .38em; font-weight: 700; margin-left: 12px; color: rgba(255,255,255,.8); letter-spacing: 0; }
-  .cap p { margin: 0; max-width: 34em; font-size: 17px; color: rgba(255,255,255,.9); }
+  .slide > img { position: absolute; top: 0; right: max(0px, calc(50% - 720px)); width: var(--pw); height: calc(var(--pw) * .75); object-fit: cover; }
+  .cap { position: absolute; left: var(--side); top: 12%; width: calc(min(100vw, 1440px) - var(--pw) - 76px); }
+  .cap small { display: block; font-size: 17px; font-weight: 700; color: rgba(255,255,255,.8); }
+  .cap h2 { margin: 6px 0 12px; font-size: clamp(32px, 3.8vw, 54px); font-weight: 800; line-height: 1.15; letter-spacing: -0.03em; }
+  .cap h2 em { display: block; font-style: normal; font-size: .5em; font-weight: 700; color: rgba(255,255,255,.8); letter-spacing: 0; }
+  .cap p { margin: 0; font-size: 20px; line-height: 1.55; color: #fff; }
   .ctrl {
-    position: absolute; z-index: 3; left: 0; right: 0; bottom: 24px;
-    max-width: 1100px; margin: 0 auto; padding: 0 20px;
-    display: flex; align-items: center; gap: 12px;
+    position: absolute; z-index: 3; left: var(--side); bottom: 24px; width: calc(min(100vw, 1440px) - var(--pw) - 76px);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
   }
-  .dots { display: flex; gap: 6px; flex-wrap: wrap; }
-  .dots button {
-    width: 44px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer;
-    display: grid; place-items: center;
+  .ctrl button {
+    min-width: 44px; height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.45);
+    background: none; color: #fff; font: inherit; font-weight: 700; cursor: pointer; white-space: nowrap;
   }
-  .dots button::before {
-    content: ""; display: block; width: 28px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.35);
-    transition: background .2s;
-  }
-  .dots button[aria-current="true"]::before { background: #fff; }
-  .arrows { margin-left: auto; display: flex; gap: 8px; }
-  .arrows button {
-    width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4);
-    background: rgba(19,41,31,.35); color: #fff; font-size: 18px; cursor: pointer;
-  }
-  .arrows button:hover { background: rgba(255,255,255,.15); }
+  .ctrl button:hover { background: var(--pine); }
+  .ctrl .music { background: #fff; color: var(--deep); border-color: #fff; }
+  .ctrl .music:hover { background: var(--soft); }
+  .ctrl .now { flex-basis: 100%; font-size: 15px; color: rgba(255,255,255,.8); }
+  .ctrl .move { display: flex; align-items: center; gap: 8px; }
+  .ctrl .count { min-width: 56px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .intro { margin: 0; max-width: 40em; font-size: 18px; }
   .intro strong { color: var(--accent); }
 
-  @media (max-width: 600px) {
-    .cap { padding-bottom: 72px; }
-    .cap p { font-size: 15px; }
-    .arrows { display: none; }
+  /* 휴대폰: 사진은 위에, 자막은 아래에 */
+  @media (max-width: 900px) {
+    .show { --pw: 100vw; height: calc(75vw + 330px); }
+    .slide > img { right: 0; width: 100%; height: 75vw; }
+    .cap { left: 20px; right: 20px; top: calc(75vw + 16px); width: auto; }
+    .cap h2 { margin: 2px 0 6px; font-size: 30px; }
+    .cap h2 em { display: inline; margin-left: 10px; }
+    .cap p { font-size: 18px; }
+    .ctrl { left: 20px; right: 20px; bottom: 16px; width: auto; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -187,17 +176,31 @@
    ✏️ 내용 고치는 곳 — 아래 목록의 글자만 바꾸면 사이트에 바로 반영돼요.
    ================================================================ */
 
-// 홈 슬라이드쇼: 사진은 peaks 폴더에 아래 photo 이름으로 넣으면 자동으로 나와요.
-// 사진이 없으면 산 그림 카드로 보여 줘요.
-const PEAKS = [
-  { name: "사모바위", height: "",       photo: "peaks/samobawi.jpg",    text: "비봉능선 위 큰 바위. 조선 관리의 모자 ‘사모’를 닮아 붙은 이름이에요.", shape: "rock",  sky: ["#f6d7b0", "#e9a07a"] },
-  { name: "문수봉",   height: "727m",   photo: "peaks/munsubong.jpg",   text: "비봉능선과 의상능선이 만나는 기암 봉우리.",                       shape: "crags", sky: ["#cfe3ee", "#8fb7cf"] },
-  { name: "인수봉",   height: "810.5m", photo: "peaks/insubong.jpg",    text: "매끈한 화강암 벽으로 이름난 암벽 등반의 명소.",                     shape: "dome",  sky: ["#dfe8f0", "#a9bfd4"] },
-  { name: "백운대",   height: "836.5m", photo: "peaks/baegundae.jpg",   text: "북한산의 최고봉. 정상에 서면 서울이 한눈에 들어와요.",              shape: "peak",  sky: ["#f3c9a5", "#c98a8f"] },
-  { name: "족두리봉", height: "367.3m", photo: "peaks/jokduribong.jpg", text: "북한산 가장 남서쪽 봉우리. 족두리를 쓴 모습이라 붙은 이름이에요.",  shape: "knob",  sky: ["#e6eedc", "#b4c9a3"] },
-  { name: "노적봉",   height: "715.5m", photo: "peaks/nojeokbong.jpg",  text: "곡식 더미 ‘노적가리’를 닮은 둥근 봉우리.",                       shape: "heap",  sky: ["#e9dcef", "#b49cc4"] },
+// 홈 슬라이드쇼: 사진은 peaks 폴더에 있어요. 한 줄이 사진 한 장이에요.
+//   photo: 사진 파일 이름   place: 작은 글씨   name: 큰 제목   height: 높이(없으면 "")   text: 자막
+const SLIDES = [
+  { photo: "01-samobawi.jpg",      place: "북한산", name: "사모바위",       height: "",      text: "네모난 바위가 관리의 모자 ‘사모’를 닮았습니다." },
+  { photo: "02-bibong.jpg",        place: "북한산", name: "비봉",           height: "",      text: "사모바위에서 바라본 비봉. 바위 위에 산객들이 서 있습니다." },
+  { photo: "03-munsubong.jpg",     place: "북한산", name: "문수봉 가는 길", height: "",      text: "비봉능선에서 만난 큰 바위. 뒤로 서울이 내려다보입니다." },
+  { photo: "04-daeseongmun.jpg",   place: "북한산", name: "대성문",         height: "",      text: "담쟁이가 붉게 물든 북한산성 성문." },
+  { photo: "05-sukjeongmun.jpg",   place: "북악산", name: "숙정문",         height: "",      text: "한양도성의 북쪽 문 앞에서. 2022년 10월" },
+  { photo: "06-daecheongbong.jpg", place: "설악산", name: "대청봉",         height: "1708m", text: "안개 속에서 만난 설악산 정상. 2023년 9월" },
+  { photo: "07-seorak-sunset.jpg", place: "설악산", name: "설악의 해넘이",  height: "",      text: "산 위에서 맞은 저녁. 2023년 9월" },
+  { photo: "08-gongnyong.jpg",     place: "설악산", name: "공룡능선",       height: "",      text: "뾰족한 바위 능선을 뒤에 두고 함께. 2023년 9월" },
+  { photo: "09-jiri-sunrise.jpg",  place: "지리산", name: "지리산 해돋이",  height: "",      text: "새벽 산에서 함께 맞은 아침 해. 2023년 10월" },
+  { photo: "10-jiri-clouds.jpg",   place: "지리산", name: "구름바다",       height: "",      text: "천왕봉 가는 길, 발아래 펼쳐진 구름. 2022년 6월" },
+  { photo: "11-cheonwangbong.jpg", place: "지리산", name: "천왕봉",         height: "1915m", text: "종주 끝에 오른 지리산 정상. 2022년 6월" },
+  { photo: "12-baekyang.jpg",      place: "내장산국립공원", name: "백양사의 가을", height: "", text: "단풍잎이 내려앉은 연못. 2025년 11월" },
+  { photo: "13-baekhakbong.jpg",   place: "내장산국립공원", name: "백학봉", height: "651m",  text: "표지석 앞에서 함께. 2025년 11월" },
+  { photo: "14-kumano.jpg",        place: "일본",   name: "구마노고도",     height: "",      text: "세계유산 참배길의 표지석. 2019년 4월" },
 ];
-const SLIDE_SECONDS = 6;
+const SLIDE_SECONDS = 7;
+
+// 슬라이드쇼 음악: music 폴더의 파일이 위에서부터 차례로 나오고, 끝나면 처음으로 돌아가요.
+const SONGS = [
+  { file: "amazing-grace.mp3",  title: "Amazing Grace" },
+  { file: "auld-lang-syne.mp3", title: "올드 랭 사인" },
+];
 
 const TRIPS_KR = [
   { title: "한라산 트래킹", videos: [["한라산", "https://www.youtube.com/watch?v=bIyJmbZ80pE&t=132s"]] },
@@ -224,59 +227,29 @@ const KOHECHI_DAYS = [
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const video = (label, url) => `<a class="video" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
 
-// ── 사진이 없을 때 보여 줄 산 그림 ──
-function rand(seed) { return () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646; }
-function ridge(r, y, amp, n) {
-  let d = `M0 600 L0 ${y}`;
-  for (let i = 1; i <= n; i++) d += ` L${(1200 * i) / n} ${y - r() * amp}`;
-  return d + " L1200 600 Z";
-}
-function mainShape(shape) {
-  switch (shape) {
-    case "dome":  return "M380 600 L430 330 C470 150 650 120 720 260 C760 340 790 450 820 600 Z";
-    case "peak":  return "M360 600 L520 300 L600 170 L640 200 L690 150 L780 330 L900 600 Z";
-    case "rock":  return "M200 600 L330 470 L520 430 L740 450 L1000 600 Z M560 440 L575 340 C590 300 690 300 705 340 L715 445 Z";
-    case "crags": return "M300 600 L420 380 L470 300 L500 330 L540 220 L580 260 L620 190 L660 280 L700 250 L760 360 L900 600 Z";
-    case "knob":  return "M280 600 L440 470 C470 400 520 330 600 330 C680 330 720 390 760 470 L940 600 Z";
-    default:      return "M320 600 L460 380 C520 270 700 260 760 370 L900 600 Z";
-  }
-}
-function art(p, i) {
-  const r = rand(97 + i * 131);
-  const [a, b] = p.sky;
-  return `<svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <defs><linearGradient id="sky${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>
-    <rect width="1200" height="600" fill="url(#sky${i})"/>
-    <circle cx="${880 + r() * 180}" cy="${120 + r() * 60}" r="46" fill="#fff" opacity=".55"/>
-    <path d="${ridge(r, 380, 90, 9)}" fill="#6f8f86" opacity=".45"/>
-    <path d="${mainShape(p.shape)}" fill="#2f5446"/>
-    <path d="${ridge(r, 470, 70, 12)}" fill="#1e4031"/>
-    <path d="${ridge(r, 540, 40, 16)}" fill="#13291f"/>
-  </svg>`;
-}
-
 // ── 페이지들 ──
 function home() {
-  const slides = PEAKS.map((p, i) => `
-    <div class="slide${i === 0 ? " on" : ""}" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${PEAKS.length}: ${esc(p.name)}">
-      ${art(p, i)}
-      <img src="${esc(p.photo)}" alt="${esc(p.name)}" ${i === 0 ? "" : 'loading="lazy"'} onerror="this.remove()" />
+  const slides = SLIDES.map((p, i) => `
+    <div class="slide${i === 0 ? " on" : ""}" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${SLIDES.length}: ${esc(p.name)}" aria-hidden="${i !== 0}">
+      <img ${i < 2 ? "src" : "data-src"}="peaks/${esc(p.photo)}" alt="${esc(p.place)} ${esc(p.name)}" />
       <div class="cap">
-        <small>북한산의 봉우리</small>
+        <small>${esc(p.place)}</small>
         <h2>${esc(p.name)}${p.height ? `<em>${esc(p.height)}</em>` : ""}</h2>
         <p>${esc(p.text)}</p>
       </div>
     </div>`).join("");
-  const dots = PEAKS.map((p, i) => `<button type="button" aria-label="${esc(p.name)} 보기" aria-current="${i === 0}"></button>`).join("");
   return `
-    <section class="show" aria-roledescription="carousel" aria-label="북한산 봉우리 슬라이드쇼">
+    <section class="show" aria-roledescription="carousel" aria-label="산행 사진 슬라이드쇼">
       ${slides}
       <div class="ctrl">
-        <div class="dots">${dots}</div>
-        <div class="arrows">
-          <button type="button" data-step="-1" aria-label="이전 봉우리">‹</button>
+        <span class="now" hidden></span>
+        <button type="button" class="music" data-music>♪ 음악 켜기</button>
+        <button type="button" data-song hidden>다음 곡</button>
+        <div class="move">
+          <button type="button" data-step="-1" aria-label="이전 사진">‹</button>
           <button type="button" data-pause aria-label="일시 정지">❚❚</button>
-          <button type="button" data-step="1" aria-label="다음 봉우리">›</button>
+          <button type="button" data-step="1" aria-label="다음 사진">›</button>
+          <span class="count">1 / ${SLIDES.length}</span>
         </div>
       </div>
     </section>
@@ -346,32 +319,71 @@ function notFound() {
 
 // ── 슬라이드쇼 동작 ──
 let timer = null;
+const player = new Audio();
+player.preload = "none";
+player.volume = 0.6;
+let song = 0;
+
 function startShow() {
   const root = document.querySelector(".show");
   if (!root) return;
   const slides = [...root.querySelectorAll(".slide")];
-  const dots = [...root.querySelectorAll(".dots button")];
+  const count = root.querySelector(".count");
   const pauseBtn = root.querySelector("[data-pause]");
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let cur = 0, paused = still;
+  const musicBtn = root.querySelector("[data-music]");
+  const now = root.querySelector(".now");
+  const songBtn = root.querySelector("[data-song]");
+  let cur = 0, paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  const load = (i) => {
+    const img = slides[(i + slides.length) % slides.length].querySelector("img[data-src]");
+    if (img) { img.src = img.dataset.src; img.removeAttribute("data-src"); }
+  };
   const go = (n) => {
     cur = (n + slides.length) % slides.length;
-    slides.forEach((s, i) => s.classList.toggle("on", i === cur));
-    dots.forEach((d, i) => d.setAttribute("aria-current", String(i === cur)));
+    load(cur); load(cur + 1);
+    slides.forEach((s, i) => { s.classList.toggle("on", i === cur); s.setAttribute("aria-hidden", String(i !== cur)); });
+    count.textContent = `${cur + 1} / ${slides.length}`;
   };
-  const tick = () => { if (!paused && !document.hidden) go(cur + 1); };
+  // 손으로 넘기면 그 사진부터 다시 시간을 재요.
+  const restart = () => {
+    clearInterval(timer);
+    timer = setInterval(() => { if (!paused && !document.hidden) go(cur + 1); }, SLIDE_SECONDS * 1000);
+  };
+  const move = (n) => { go(n); restart(); };
   const setPaused = (v) => {
     paused = v;
     pauseBtn.textContent = v ? "▶" : "❚❚";
     pauseBtn.setAttribute("aria-label", v ? "다시 재생" : "일시 정지");
+    restart();
   };
   setPaused(paused);
-  timer = setInterval(tick, SLIDE_SECONDS * 1000);
 
-  dots.forEach((d, i) => d.addEventListener("click", () => go(i)));
-  root.querySelectorAll("[data-step]").forEach((b) => b.addEventListener("click", () => go(cur + Number(b.dataset.step))));
+  root.querySelectorAll("[data-step]").forEach((b) => b.addEventListener("click", () => move(cur + Number(b.dataset.step))));
   pauseBtn.addEventListener("click", () => setPaused(!paused));
+
+  // 음악 (브라우저 규칙 때문에 단추를 눌러야 소리가 나요)
+  const showMusic = () => {
+    const on = !player.paused;
+    musicBtn.textContent = on ? "♪ 음악 끄기" : "♪ 음악 켜기";
+    now.textContent = "지금 나오는 곡: " + SONGS[song].title;
+    now.hidden = songBtn.hidden = !on;
+  };
+  const playSong = (n) => {
+    song = n % SONGS.length;
+    player.src = "music/" + SONGS[song].file;
+    player.play().catch((e) => {
+      if (e.name !== "AbortError" && musicBtn.isConnected) musicBtn.textContent = "음악을 재생할 수 없어요";
+    });
+  };
+  musicBtn.addEventListener("click", () => {
+    if (!player.paused) player.pause();
+    else if (player.src && !player.error) player.play();
+    else playSong(song);
+  });
+  songBtn.addEventListener("click", () => playSong(song + 1));
+  player.onplay = player.onpause = showMusic;
+  player.onended = () => playSong(song + 1);
 
   // 휴대폰에서 옆으로 밀어 넘기기
   let x0 = null;
@@ -379,7 +391,7 @@ function startShow() {
   root.addEventListener("touchend", (e) => {
     if (x0 === null) return;
     const dx = e.changedTouches[0].clientX - x0;
-    if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > 40) move(cur + (dx < 0 ? 1 : -1));
     x0 = null;
   });
 }
@@ -387,6 +399,7 @@ function startShow() {
 // ── 주소(#/...)에 따라 페이지 바꾸기 ──
 function render() {
   clearInterval(timer);
+  player.pause();
   const path = (location.hash.replace(/^#/, "") || "/").toLowerCase();
   let html, nav;
   if (path === "/" || path === "") { html = home(); nav = "home"; }

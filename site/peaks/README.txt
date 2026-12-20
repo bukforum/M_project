@@ -1,9 +1,4 @@
-봉우리 사진을 이 폴더에 아래 이름으로 넣으면 홈 슬라이드쇼에 자동으로 나와요.
-(가로 사진, 가로 1600~2000px, JPG 권장)
+홈 슬라이드쇼 사진 폴더예요.
 
-samobawi.jpg     사모바위
-munsubong.jpg    문수봉
-insubong.jpg     인수봉
-baegundae.jpg    백운대
-jokduribong.jpg  족두리봉
-nojeokbong.jpg   노적봉
+사진 바꾸기: 같은 이름으로 새 사진을 올리면 바뀌어요. (가로 사진, 가로 1600px, JPG 권장)
+사진 추가, 자막 고치기: site/index.html 의 SLIDES 목록을 고쳐요. 한 줄이 사진 한 장이에요.
