@@ -506,8 +506,8 @@ function realApi() {
       const { data } = await c.auth.getSession();
       if (!data.session) return null;
       uid = data.session.user.id;
-      const name = must(await c.rpc("chat_my_name"));
-      return name ? { uid, name } : null;
+      const me = must(await c.rpc("chat_me"));
+      return me ? { uid, name: me.name, key: me.key } : null;
     },
     async join(code) {
       const c = await load();
@@ -516,7 +516,8 @@ function realApi() {
       uid = (data.session || data).user.id;
       const n = must(await c.rpc("chat_join", { p_code: code }));
       if (!n) throw new Error("wrong_code");
-      return { uid, name: n };
+      const me = must(await c.rpc("chat_me"));
+      return { uid, name: n, key: me && me.key };
     },
     async list(beforeId) {
       const c = await load();
@@ -577,11 +578,11 @@ function demoApi() {
   return {
     demo: true,
     async me() { return me; },
-    async join(code) { if (code.length < 4) throw new Error("wrong_code"); me = { uid: "me", name: "나(미리보기)" }; return me; },
+    async join(code) { if (code.length < 4) throw new Error("wrong_code"); me = { uid: "me", name: "나(미리보기)", key: "me" }; return me; },
     async list(beforeId) { return beforeId ? [] : msgs.slice(); },
     async urls(paths) { const o = {}; paths.forEach((p) => (o[p] = p)); return o; },
     async send(body, file, kind) {
-      const row = { id: ++id, user_id: "me", name: me.name, body: body || null, media_path: file ? URL.createObjectURL(file) : null,
+      const row = { id: ++id, user_id: "me", member_key: "me", name: me.name, body: body || null, media_path: file ? URL.createObjectURL(file) : null,
                     media_type: file ? kind : null, media_pruned: false, created_at: new Date().toISOString() };
       msgs.push(row); subs.forEach((f) => f("INSERT", row)); return row;
     },
@@ -673,7 +674,8 @@ async function startChat() {
   };
 
   const bubble = (m) => {
-    const mine = me && m.user_id === me.uid;
+    // 같은 입장 코드(회원 번호)면 어느 기기에서 보냈든 내 글
+    const mine = !!me && (me.key ? m.member_key === me.key : m.user_id === me.uid);
     const d = new Date(m.created_at);
     let media = "";
     if (m.media_path) {
