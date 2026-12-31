@@ -1,43 +1,849 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <meta
-      name="description"
-      content="Web site created using create-react-app"
-    />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#13291f" />
+<meta name="description" content="북한산 포럼 - 마산중·마산고 수도권 동창생들의 주말 산행 모임" />
+<title>북한산 포럼</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --pine: #1e4031;
+    --deep: #13291f;
+    --ink: #1b2420;
+    --muted: #5d6a63;
+    --line: #e2e6e3;
+    --soft: #f3f6f4;
+    --accent: #d1406f;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  body {
+    margin: 0;
+    background: #fff;
+    color: var(--ink);
+    font: 16px/1.6 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+    word-break: keep-all;
+  }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  img { display: block; max-width: 100%; }
 
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>React App</title>
-  </head>
-  <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
+  /* ── 헤더 ── */
+  header { position: sticky; top: 0; z-index: 20; background: var(--deep); color: #fff; }
+  .bar {
+    max-width: 1100px; margin: 0 auto; padding: 14px 20px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px;
+  }
+  .brand { color: #fff; text-decoration: none; }
+  .brand h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+  .brand span { font-size: 13px; color: rgba(255,255,255,.7); }
+  nav.menu { display: flex; flex-wrap: wrap; gap: 4px; }
+  nav.menu a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
+    border-radius: 999px; color: rgba(255,255,255,.85); font-weight: 600; text-decoration: none;
+  }
+  nav.menu a:hover { color: #fff; background: rgba(255,255,255,.08); }
+  nav.menu a.active { color: #fff; background: var(--pine); box-shadow: inset 0 -2px 0 var(--accent); }
 
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
+  footer { background: var(--deep); color: rgba(255,255,255,.7); font-size: 14px; }
+  footer div { max-width: 1100px; margin: 0 auto; padding: 28px 20px; }
 
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
-  </body>
+  /* ── 공통 ── */
+  main.page { max-width: 1100px; margin: 0 auto; padding: 56px 20px 80px; }
+  .title { margin: 0 0 8px; font-size: clamp(28px, 4vw, 40px); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+  .lead { margin: 0 0 32px; font-size: 17px; color: var(--muted); }
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px;
+    box-shadow: 0 1px 2px rgba(19,41,31,.04);
+  }
+  .card h3 { margin: 0 0 6px; font-size: 20px; font-weight: 700; }
+  .card p { margin: 0 0 14px; color: var(--muted); }
+  .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .video {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 16px;
+    border-radius: 999px; background: var(--soft); color: var(--pine); font-weight: 700; font-size: 15px;
+    text-decoration: none; transition: background .15s, color .15s;
+  }
+  .video::before { content: "▶"; font-size: 10px; color: var(--accent); }
+  .video:hover { background: var(--pine); color: #fff; }
+  .video:hover::before { color: #fff; }
+  .photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; background: var(--soft); }
+  .sub { font-size: 22px; margin: 0 0 16px; }
+
+  /* ── 원정 탭 ── */
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 12px; }
+  .tabs a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--ink); font-weight: 700; text-decoration: none;
+  }
+  .tabs a.active { background: var(--pine); border-color: var(--pine); color: #fff; }
+  .note { margin: 0 0 32px; font-size: 14px; color: var(--muted); }
+  .steps { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 12px; }
+  .steps li {
+    display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; align-items: start;
+    padding: 18px 20px; border-radius: 14px; background: var(--soft);
+  }
+  .steps b {
+    display: grid; place-items: center; height: 64px; border-radius: 12px; background: var(--pine);
+    color: #fff; font-size: 14px; line-height: 1.2; text-align: center;
+  }
+  .steps h4 { margin: 0 0 4px; font-size: 18px; }
+  .steps p { margin: 0 0 10px; color: var(--muted); }
+  .steps .video { background: #fff; }
+  .soon {
+    display: inline-block; padding: 6px 14px; border-radius: 999px; border: 1px dashed var(--muted);
+    color: var(--muted); font-weight: 700; font-size: 14px;
+  }
+  .event { display: grid; gap: 24px; margin-top: 24px; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
+  @media (max-width: 760px) { .event { grid-template-columns: minmax(0, 1fr); } }
+
+  /* ── 홈 슬라이드쇼 ── */
+  /* 넓은 화면: 사진은 자르지 않고 오른쪽에, 자막은 왼쪽에 */
+  .show {
+    --pw: min(60vw, 101vh, 900px); --side: max(20px, calc(50% - 700px));
+    position: relative; height: calc(var(--pw) * .75);
+    background: var(--deep); color: #fff; overflow: hidden;
+  }
+  .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; }
+  .slide.on { opacity: 1; }
+  .slide > img { position: absolute; top: 0; right: max(0px, calc(50% - 720px)); width: var(--pw); height: calc(var(--pw) * .75); object-fit: cover; }
+  .cap { position: absolute; left: var(--side); top: 12%; width: calc(min(100vw, 1440px) - var(--pw) - 76px); }
+  .cap small { display: block; font-size: 17px; font-weight: 700; color: rgba(255,255,255,.8); }
+  .cap h2 { margin: 6px 0 12px; font-size: clamp(32px, 3.8vw, 54px); font-weight: 800; line-height: 1.15; letter-spacing: -0.03em; }
+  .cap h2 em { display: block; font-style: normal; font-size: .5em; font-weight: 700; color: rgba(255,255,255,.8); letter-spacing: 0; }
+  .cap p { margin: 0; font-size: 20px; line-height: 1.55; color: #fff; }
+  .ctrl {
+    position: absolute; z-index: 3; left: var(--side); bottom: 24px; width: calc(min(100vw, 1440px) - var(--pw) - 76px);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  }
+  .ctrl button {
+    min-width: 44px; height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.45);
+    background: none; color: #fff; font: inherit; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  .ctrl button:hover { background: var(--pine); }
+  .ctrl .music { background: #fff; color: var(--deep); border-color: #fff; }
+  .ctrl .music:hover { background: var(--soft); }
+  .ctrl .now { flex-basis: 100%; font-size: 15px; color: rgba(255,255,255,.8); }
+  .ctrl .move { display: flex; align-items: center; gap: 8px; }
+  .ctrl .count { min-width: 56px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .intro { margin: 0; max-width: 40em; font-size: 18px; }
+  .intro strong { color: var(--accent); }
+
+  /* ── 대화방 ── */
+  .home-chat { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 40px; }
+  .home-chat h3 { margin: 0 0 4px; }
+  .home-chat p { margin: 0; }
+  .btn {
+    display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px;
+    background: var(--pine); color: #fff; font-weight: 700; text-decoration: none; border: 0; font: inherit; font-weight: 700; cursor: pointer;
+  }
+  .btn:hover { background: var(--deep); }
+  body.chat-mode footer { display: none; }
+  .chat {
+    --bg: #dfe8e3;
+    display: flex; flex-direction: column; height: calc(100dvh - var(--head, 90px));
+    max-width: 820px; margin: 0 auto; background: var(--bg);
+  }
+  .chat-top {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px;
+    padding: 10px 16px; background: #fff; border-bottom: 1px solid var(--line); font-size: 15px;
+  }
+  .chat-top span { color: var(--muted); }
+  .chat-tools { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+  .chat-demo { margin: 0; padding: 8px 16px; background: #fff7d6; font-size: 14px; }
+  .chat-body { flex: 1; overflow-y: auto; padding: 12px 12px 20px; overscroll-behavior: contain; }
+  .chat-wait { text-align: center; color: var(--muted); margin: 40px 16px; }
+  .chat-more { display: block; margin: 4px auto 12px; padding: 8px 16px; border-radius: 999px; border: 1px solid #c3d0c9; background: #fff; font: inherit; font-size: 14px; cursor: pointer; }
+  .chat-day { text-align: center; margin: 16px 0 10px; }
+  .chat-day span { display: inline-block; padding: 3px 12px; border-radius: 999px; background: rgba(19,41,31,.12); font-size: 13px; color: #33443c; }
+  .msg { display: flex; gap: 8px; margin: 6px 0; align-items: flex-start; }
+  .ava {
+    flex: none; width: 40px; height: 40px; border-radius: 14px; display: grid; place-items: center;
+    background: var(--pine); color: #fff; font-weight: 700;
+  }
+  .msg-main { max-width: min(78%, 520px); }
+  .msg-name { font-size: 14px; margin: 0 0 3px 2px; color: #33443c; }
+  .msg-row { display: flex; align-items: flex-end; gap: 6px; }
+  .msg.mine { justify-content: flex-end; }
+  .msg.mine .msg-row { flex-direction: row-reverse; }
+  .msg-box { background: #fff; border-radius: 4px 16px 16px 16px; overflow: hidden; font-size: 16px; line-height: 1.5; }
+  .msg.mine .msg-box { background: #fde27a; border-radius: 16px 4px 16px 16px; }
+  .msg-text { padding: 8px 12px; overflow-wrap: anywhere; }
+  .msg-text a { color: #1a5fb4; }
+  .msg-box img, .msg-box video { display: block; width: 100%; max-width: 300px; max-height: 360px; object-fit: cover; background: #cdd8d2; }
+  .msg-box img { cursor: zoom-in; min-height: 120px; }
+  .chat-gone { padding: 10px 12px; font-size: 14px; color: var(--muted); }
+  .msg-meta { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: 12px; color: #55665e; }
+  .msg:not(.mine) .msg-meta { align-items: flex-start; }
+  .msg-del { border: 0; background: none; padding: 4px 0; font: inherit; font-size: 12px; color: #8a3b52; cursor: pointer; }
+  .chat-sending { text-align: right; font-size: 13px; color: var(--muted); margin: 6px 4px; }
+  .chat-input { display: flex; align-items: flex-end; gap: 8px; padding: 8px; background: #fff; border-top: 1px solid var(--line); }
+  .chat-input[hidden], .chat-tools[hidden] { display: none; }
+  .chat-plus {
+    flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--soft); font-size: 24px; color: var(--pine); cursor: pointer;
+  }
+  .chat-input textarea {
+    flex: 1; resize: none; min-height: 44px; max-height: 140px; padding: 10px 14px; border-radius: 22px;
+    border: 1px solid var(--line); font: inherit; font-size: 16px; line-height: 1.4;
+  }
+  .chat-send { flex: none; height: 44px; padding: 0 16px; border-radius: 22px; border: 0; background: var(--pine); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .chat-join { max-width: 420px; margin: 24px auto; background: #fff; border-radius: 16px; padding: 24px; display: grid; gap: 12px; }
+  .chat-join h3 { margin: 0; font-size: 22px; }
+  .chat-join p { margin: 0; color: var(--muted); }
+  .chat-join label { display: grid; gap: 6px; font-weight: 700; }
+  .chat-join input { min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid #c3d0c9; font: inherit; font-size: 18px; }
+  .chat-join button { min-height: 52px; border-radius: 12px; border: 0; background: var(--pine); color: #fff; font: inherit; font-size: 18px; font-weight: 700; cursor: pointer; }
+  .chat-err { color: #b3261e !important; min-height: 1em; }
+  .viewer { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.9); display: grid; place-items: center; }
+  .viewer[hidden] { display: none; }
+  .viewer img { max-width: 96vw; max-height: 92vh; object-fit: contain; }
+  .viewer button { position: absolute; top: 12px; right: 12px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgba(255,255,255,.15); color: #fff; font-size: 20px; cursor: pointer; }
+
+
+  /* 휴대폰: 사진은 위에, 자막은 아래에 */
+  @media (max-width: 900px) {
+    .show { --pw: 100vw; height: calc(75vw + 330px); }
+    .slide > img { right: 0; width: 100%; height: 75vw; }
+    .cap { left: 20px; right: 20px; top: calc(75vw + 16px); width: auto; }
+    .cap h2 { margin: 2px 0 6px; font-size: 30px; }
+    .cap h2 em { display: inline; margin-left: 10px; }
+    .cap p { font-size: 18px; }
+    .ctrl { left: 20px; right: 20px; bottom: 16px; width: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<noscript>이 사이트를 보려면 JavaScript를 켜 주세요.</noscript>
+
+<header>
+  <div class="bar">
+    <a class="brand" href="#/">
+      <h1>북한산 포럼</h1>
+      <span>마산중·마산고 수도권 동창 산행 모임</span>
+    </a>
+    <nav class="menu" aria-label="주 메뉴">
+      <a href="#/" data-nav="home">Home</a>
+      <a href="#/bb" data-nav="bb">포럼</a>
+      <a href="#/aa" data-nav="aa">원정</a>
+      <a href="#/cc" data-nav="cc">행사</a>
+      <a href="#/chat" data-nav="chat">대화방</a>
+    </nav>
+  </div>
+</header>
+
+<div id="view"></div>
+
+<footer><div>북한산 포럼 · 2002년부터 이어온 토요일 산행 모임</div></footer>
+
+<script>
+/* ================================================================
+   ✏️ 내용 고치는 곳 — 아래 목록의 글자만 바꾸면 사이트에 바로 반영돼요.
+   ================================================================ */
+
+// 홈 슬라이드쇼: 사진은 peaks 폴더에 있어요. 한 줄이 사진 한 장이에요.
+//   photo: 사진 파일 이름   place: 작은 글씨   name: 큰 제목   height: 높이(없으면 "")   text: 자막
+const SLIDES = [
+  { photo: "01-samobawi.jpg",      place: "북한산", name: "사모바위",       height: "",      text: "네모난 바위가 관리의 모자 ‘사모’를 닮았습니다." },
+  { photo: "02-bibong.jpg",        place: "북한산", name: "비봉",           height: "",      text: "사모바위에서 바라본 비봉. 바위 위에 산객들이 서 있습니다." },
+  { photo: "03-munsubong.jpg",     place: "북한산", name: "문수봉 가는 길", height: "",      text: "비봉능선에서 만난 큰 바위. 뒤로 서울이 내려다보입니다." },
+  { photo: "04-daeseongmun.jpg",   place: "북한산", name: "대성문",         height: "",      text: "담쟁이가 붉게 물든 북한산성 성문." },
+  { photo: "05-sukjeongmun.jpg",   place: "북악산", name: "숙정문",         height: "",      text: "한양도성의 북쪽 문 앞에서. 2022년 10월" },
+  { photo: "06-daecheongbong.jpg", place: "설악산", name: "대청봉",         height: "1708m", text: "안개 속에서 만난 설악산 정상. 2023년 9월" },
+  { photo: "07-seorak-sunset.jpg", place: "설악산", name: "설악의 해넘이",  height: "",      text: "산 위에서 맞은 저녁. 2023년 9월" },
+  { photo: "08-gongnyong.jpg",     place: "설악산", name: "공룡능선",       height: "",      text: "뾰족한 바위 능선을 뒤에 두고 함께. 2023년 9월" },
+  { photo: "09-jiri-sunrise.jpg",  place: "지리산", name: "지리산 해돋이",  height: "",      text: "새벽 산에서 함께 맞은 아침 해. 2023년 10월" },
+  { photo: "10-jiri-clouds.jpg",   place: "지리산", name: "구름바다",       height: "",      text: "천왕봉 가는 길, 발아래 펼쳐진 구름. 2022년 6월" },
+  { photo: "11-cheonwangbong.jpg", place: "지리산", name: "천왕봉",         height: "1915m", text: "종주 끝에 오른 지리산 정상. 2022년 6월" },
+  { photo: "12-baekyang.jpg",      place: "내장산국립공원", name: "백양사의 가을", height: "", text: "단풍잎이 내려앉은 연못. 2025년 11월" },
+  { photo: "13-baekhakbong.jpg",   place: "내장산국립공원", name: "백학봉", height: "651m",  text: "표지석 앞에서 함께. 2025년 11월" },
+  { photo: "14-kumano.jpg",        place: "일본",   name: "구마노고도",     height: "",      text: "세계유산 참배길의 표지석. 2019년 4월" },
+];
+const SLIDE_SECONDS = 7;
+
+// 슬라이드쇼 음악: music 폴더의 파일이 위에서부터 차례로 나오고, 끝나면 처음으로 돌아가요.
+const SONGS = [
+  { file: "amazing-grace.mp3",  title: "Amazing Grace" },
+  { file: "auld-lang-syne.mp3", title: "올드 랭 사인" },
+];
+
+const TRIPS_KR = [
+  { title: "한라산 트래킹", videos: [["한라산", "https://www.youtube.com/watch?v=bIyJmbZ80pE&t=132s"]] },
+  { title: "지리산 10차 종주", desc: "70대 10명이 3일에 걸쳐 구례에서 성삼재, 천왕봉, 대원사까지 종주",
+    videos: [["지리산 day1", "https://www.youtube.com/watch?v=GUPHTqtcsjQ"],
+             ["지리산 day2", "https://www.youtube.com/watch?v=sz12Wa-ayEE"],
+             ["지리산 day3", "https://www.youtube.com/watch?v=trPoZUKdv7U&t=570s"]] },
+  { title: "북한산", videos: [["보토 고개", "https://www.youtube.com/watch?v=eiTpQwK1ARI&t=2s"],
+                             ["북한산 남쪽 능선", "https://www.youtube.com/watch?v=KFcP62u5FzQ"]] },
+  { title: "북악산", videos: [["북악 과 삼청동", "https://www.youtube.com/watch?v=YhzoDevdr88"]] },
+];
+
+const KOHECHI_DAYS = [
+  { tag: "day1", name: "미즈가미네 구간", route: "이토군 고야조-고야산 에서 요시노군 노세가와라-기타이마니시 까지", url: "https://youtu.be/weYfIMuNkxA" },
+  { tag: "day2", name: "오바코 구간", route: "요시노군 노세가와라-기타이마니시 에서 요시노군 도쓰카와무라-이모제 까지", url: "https://youtu.be/_-J0P70-7ng" },
+  { tag: "day3", name: "미우라 구간", route: "요시노군 도쓰카와무라-이모제 에서 요시노군 도쓰카와무라-히라다니 까지", url: "https://youtu.be/rNspOEwwwyU" },
+  { tag: "day4", name: "하테나시 구간", route: "요시노군 도쓰카와무라-히라다니 에서 다나베시-혼구초카와유 까지", url: "https://youtu.be/fcs772I2dAA" },
+];
+
+/* ================================================================
+   아래부터는 화면을 그리는 코드예요.
+   ================================================================ */
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const video = (label, url) => `<a class="video" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
+
+// ── 페이지들 ──
+function home() {
+  const slides = SLIDES.map((p, i) => `
+    <div class="slide${i === 0 ? " on" : ""}" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${SLIDES.length}: ${esc(p.name)}" aria-hidden="${i !== 0}">
+      <img ${i < 2 ? "src" : "data-src"}="peaks/${esc(p.photo)}" alt="${esc(p.place)} ${esc(p.name)}" />
+      <div class="cap">
+        <small>${esc(p.place)}</small>
+        <h2>${esc(p.name)}${p.height ? `<em>${esc(p.height)}</em>` : ""}</h2>
+        <p>${esc(p.text)}</p>
+      </div>
+    </div>`).join("");
+  return `
+    <section class="show" aria-roledescription="carousel" aria-label="산행 사진 슬라이드쇼">
+      ${slides}
+      <div class="ctrl">
+        <span class="now" hidden></span>
+        <button type="button" class="music" data-music>♪ 음악 켜기</button>
+        <button type="button" data-song hidden>다음 곡</button>
+        <div class="move">
+          <button type="button" data-step="-1" aria-label="이전 사진">‹</button>
+          <button type="button" data-pause aria-label="일시 정지">❚❚</button>
+          <button type="button" data-step="1" aria-label="다음 사진">›</button>
+          <span class="count">1 / ${SLIDES.length}</span>
+        </div>
+      </div>
+    </section>
+    <main class="page">
+      <h2 class="title">주말 산행 모임</h2>
+      <p class="lead">마산중, 마산고등학교 졸업생 중 수도권에 거주하는 모든 동창생들의 주말(토요일) 산행 모임으로 2002년도 출발하였습니다.</p>
+      <p class="intro">현재는 각기 다른 여러 친구들의 <strong>즐거운 산행 장소</strong>가 되고 있습니다.</p>
+      <section class="card home-chat">
+        <div><h3>💬 회원 대화방</h3><p>산행 약속, 사진, 짧은 영상을 회원끼리 나눠요.</p></div>
+        <a class="btn" href="#/chat">대화방 들어가기</a>
+      </section>
+    </main>`;
+}
+
+function forum() {
+  return `<main class="page">
+    <h2 class="title">북한산 포럼</h2>
+    <p class="lead">주말에는 주로 북한산 산행으로</p>
+    <div class="grid">
+      ${["Mt_2", "Mt_3", "Mt_4"].map((n) => `<img class="photo" src="images/${n}.jpg" alt="북한산 산행" loading="lazy" />`).join("")}
+    </div>
+  </main>`;
+}
+
+function trips(tab) {
+  const domestic = `
+    <h3 class="sub">국내 원정</h3>
+    <div class="grid">
+      ${TRIPS_KR.map((t) => `<section class="card"><h3>${esc(t.title)}</h3>${t.desc ? `<p>${esc(t.desc)}</p>` : ""}
+        <div class="links">${t.videos.map(([l, u]) => video(l, u)).join("")}</div></section>`).join("")}
+    </div>`;
+  const abroad = `
+    <h3 class="sub">해외 원정</h3>
+    <section class="card">
+      <h3>일본 구마노고도 고헤치 트래킹</h3>
+      <p>고야산과 구마노 혼구 다이샤를 잇는 참배길 65km가 넘는 경로를 따라 1000m가 넘는 고개 네 곳을 4일(4월18~19일)에 걸쳐 넘다</p>
+      <ol class="steps">
+        ${KOHECHI_DAYS.map((d) => `<li><b>${d.tag}</b><div><h4>${esc(d.name)}</h4><p>${esc(d.route)}</p>${video("고헤치 " + d.tag, d.url)}</div></li>`).join("")}
+        <li><b>전체</b><div><h4>전구간</h4><p>전영우 교수 촬영,편집.</p><span class="soon">영상 준비 중</span></div></li>
+      </ol>
+    </section>`;
+  return `<main class="page">
+    <h2 class="title">원정</h2>
+    <nav class="tabs" aria-label="원정 구분">
+      <a href="#/aa/aaa" class="${tab === "aaa" ? "active" : ""}">국내 원정 사이트</a>
+      <a href="#/aa/aab" class="${tab === "aab" ? "active" : ""}">해외 원정 사이트</a>
+    </nav>
+    <p class="note">코로나(Covid-19) 이후 - 이전의 자료 유실</p>
+    ${tab === "aab" ? abroad : domestic}
+  </main>`;
+}
+
+function events() {
+  return `<main class="page">
+    <h2 class="title">행사</h2>
+    <div class="event">
+      <img class="photo" src="images/Mt_10.jpg" alt="캠프파이어" loading="lazy" />
+      <section class="card">
+        <h3>마산중 행사</h3>
+        <p>2023 4월 둘레길 걷기, 남양주 양수리 마현(제상철관장) 으로 1차 행사를 하다</p>
+        <p>의견 수렴 결과 더 이상 이와 같은 영상은 공개 하지 않습니다</p>
+        ${video("행사-비디오", "https://youtu.be/dgx4Ur0AnA4")}
+      </section>
+    </div>
+  </main>`;
+}
+
+function notFound() {
+  return `<main class="page"><h2 class="title">404</h2><p class="lead">찾는 페이지가 없습니다.</p><a href="#/">홈으로 돌아가기</a></main>`;
+}
+
+// ── 슬라이드쇼 동작 ──
+let timer = null;
+const player = new Audio();
+player.preload = "none";
+player.volume = 0.6;
+let song = 0;
+
+function startShow() {
+  const root = document.querySelector(".show");
+  if (!root) return;
+  const slides = [...root.querySelectorAll(".slide")];
+  const count = root.querySelector(".count");
+  const pauseBtn = root.querySelector("[data-pause]");
+  const musicBtn = root.querySelector("[data-music]");
+  const now = root.querySelector(".now");
+  const songBtn = root.querySelector("[data-song]");
+  let cur = 0, paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const load = (i) => {
+    const img = slides[(i + slides.length) % slides.length].querySelector("img[data-src]");
+    if (img) { img.src = img.dataset.src; img.removeAttribute("data-src"); }
+  };
+  const go = (n) => {
+    cur = (n + slides.length) % slides.length;
+    load(cur); load(cur + 1);
+    slides.forEach((s, i) => { s.classList.toggle("on", i === cur); s.setAttribute("aria-hidden", String(i !== cur)); });
+    count.textContent = `${cur + 1} / ${slides.length}`;
+  };
+  // 손으로 넘기면 그 사진부터 다시 시간을 재요.
+  const restart = () => {
+    clearInterval(timer);
+    timer = setInterval(() => { if (!paused && !document.hidden) go(cur + 1); }, SLIDE_SECONDS * 1000);
+  };
+  const move = (n) => { go(n); restart(); };
+  const setPaused = (v) => {
+    paused = v;
+    pauseBtn.textContent = v ? "▶" : "❚❚";
+    pauseBtn.setAttribute("aria-label", v ? "다시 재생" : "일시 정지");
+    restart();
+  };
+  setPaused(paused);
+
+  root.querySelectorAll("[data-step]").forEach((b) => b.addEventListener("click", () => move(cur + Number(b.dataset.step))));
+  pauseBtn.addEventListener("click", () => setPaused(!paused));
+
+  // 음악 (브라우저 규칙 때문에 단추를 눌러야 소리가 나요)
+  const showMusic = () => {
+    const on = !player.paused;
+    musicBtn.textContent = on ? "♪ 음악 끄기" : "♪ 음악 켜기";
+    now.textContent = "지금 나오는 곡: " + SONGS[song].title;
+    now.hidden = songBtn.hidden = !on;
+  };
+  const playSong = (n) => {
+    song = n % SONGS.length;
+    player.src = "music/" + SONGS[song].file;
+    player.play().catch((e) => {
+      if (e.name !== "AbortError" && musicBtn.isConnected) musicBtn.textContent = "음악을 재생할 수 없어요";
+    });
+  };
+  musicBtn.addEventListener("click", () => {
+    if (!player.paused) player.pause();
+    else if (player.src && !player.error) player.play();
+    else playSong(song);
+  });
+  songBtn.addEventListener("click", () => playSong(song + 1));
+  player.onplay = player.onpause = showMusic;
+  player.onended = () => playSong(song + 1);
+
+  // 휴대폰에서 옆으로 밀어 넘기기
+  let x0 = null;
+  root.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  root.addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) move(cur + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+}
+
+/* ================================================================
+   💬 회원 대화방
+   ✏️ Supabase 연결 정보 — Supabase 화면 [Project Settings → API Keys]에서
+      Project URL과 Publishable key(또는 anon key)를 복사해 아래 따옴표 안에 넣으세요.
+      비워 두면 '미리보기 모드'로 동작해요(대화가 저장되지 않아요).
+   ================================================================ */
+const SUPABASE_URL = "https://oddkpjuhnnwtyglnkfyt.supabase.co";
+const SUPABASE_KEY = "sb_publishable_hraFQmC4RlocmfTLUJMMkQ_Xl_xtHmO";
+
+const CHAT = {
+  pageSize: 50,          // 한 번에 불러오는 대화 수
+  maxVideoMB: 20,        // 영상 한 개 최대 크기
+  photoMaxPx: 1600,      // 사진은 이 크기로 줄여서 올려요
+  storageGB: 1,          // 무료 저장 공간
+};
+
+/* ── 서버(Supabase) 연결 ── */
+function realApi() {
+  let sb = null, uid = null;
+  const load = async () => {
+    if (sb) return sb;
+    const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+    sb = createClient(SUPABASE_URL, SUPABASE_KEY);
+    return sb;
+  };
+  const must = ({ data, error }) => { if (error) throw error; return data; };
+  return {
+    demo: false,
+    async me() {
+      const c = await load();
+      const { data } = await c.auth.getSession();
+      if (!data.session) return null;
+      uid = data.session.user.id;
+      const name = must(await c.rpc("chat_my_name"));
+      return name ? { uid, name } : null;
+    },
+    async join(code) {
+      const c = await load();
+      let { data } = await c.auth.getSession();
+      if (!data.session) data = must(await c.auth.signInAnonymously());
+      uid = (data.session || data).user.id;
+      const n = must(await c.rpc("chat_join", { p_code: code }));
+      if (!n) throw new Error("wrong_code");
+      return { uid, name: n };
+    },
+    async list(beforeId) {
+      const c = await load();
+      let q = c.from("chat_messages").select("*").order("id", { ascending: false }).limit(CHAT.pageSize);
+      if (beforeId) q = q.lt("id", beforeId);
+      return must(await q).reverse();
+    },
+    async urls(paths) {
+      if (!paths.length) return {};
+      const rows = must(await (await load()).storage.from("chat").createSignedUrls(paths, 60 * 60 * 12));
+      const out = {};
+      rows.forEach((r) => { if (r.signedUrl) out[r.path] = r.signedUrl; });
+      return out;
+    },
+    async send(body, file, kind) {
+      const c = await load();
+      let media_path = null;
+      if (file) {
+        const ext = kind === "image" ? "jpg" : (file.name.split(".").pop() || "mp4").toLowerCase().slice(0, 5);
+        media_path = `${uid}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+        must(await c.storage.from("chat").upload(media_path, file, { contentType: file.type || (kind === "image" ? "image/jpeg" : "video/mp4") }));
+      }
+      const row = must(await c.from("chat_messages").insert({ body: body || null, media_path, media_type: file ? kind : null }).select().single());
+      if (file) {
+        try {
+          const old = must(await c.rpc("chat_prune_media"));
+          if (old && old.length) await c.storage.from("chat").remove(old);
+        } catch (e) { console.warn("정리 실패", e); }
+      }
+      return row;
+    },
+    async remove(m) {
+      const c = await load();
+      if (m.media_path && !m.media_pruned) await c.storage.from("chat").remove([m.media_path]);
+      must(await c.from("chat_messages").delete().eq("id", m.id));
+    },
+    async usage() { return must(await (await load()).rpc("chat_media_usage")) || 0; },
+    subscribe(on) {
+      const ch = sb.channel("chat-room")
+        .on("postgres_changes", { event: "*", schema: "public", table: "chat_messages" }, (p) => on(p.eventType, p.new, p.old))
+        .subscribe();
+      return () => sb.removeChannel(ch);
+    },
+  };
+}
+
+/* ── 미리보기 모드 (연결 전 화면 확인용, 저장 안 됨) ── */
+function demoApi() {
+  const t = (d, h, m) => { const x = new Date(); x.setDate(x.getDate() - d); x.setHours(h, m, 0, 0); return x.toISOString(); };
+  let id = 0, me = null, subs = [];
+  const msgs = [
+    { name: "김철수", body: "이번 주 토요일 9시 불광역 2번 출구에서 만나요.", t: t(1, 20, 12) },
+    { name: "이영희", body: "네 저도 갑니다. 족두리봉 코스죠?", t: t(1, 20, 30) },
+    { name: "박민수", media: "images/Mt_2.jpg", t: t(0, 9, 5) },
+    { name: "박민수", body: "오늘 날씨 최고였습니다 👍 영상은 여기: https://youtu.be/weYfIMuNkxA", t: t(0, 9, 6) },
+  ].map((m) => ({ id: ++id, user_id: "x", name: m.name, body: m.body || null, media_path: m.media || null,
+                  media_type: m.media ? "image" : null, media_pruned: false, created_at: m.t }));
+  return {
+    demo: true,
+    async me() { return me; },
+    async join(code) { if (code.length < 4) throw new Error("wrong_code"); me = { uid: "me", name: "나(미리보기)" }; return me; },
+    async list(beforeId) { return beforeId ? [] : msgs.slice(); },
+    async urls(paths) { const o = {}; paths.forEach((p) => (o[p] = p)); return o; },
+    async send(body, file, kind) {
+      const row = { id: ++id, user_id: "me", name: me.name, body: body || null, media_path: file ? URL.createObjectURL(file) : null,
+                    media_type: file ? kind : null, media_pruned: false, created_at: new Date().toISOString() };
+      msgs.push(row); subs.forEach((f) => f("INSERT", row)); return row;
+    },
+    async remove(m) { const i = msgs.findIndex((x) => x.id === m.id); if (i >= 0) msgs.splice(i, 1); subs.forEach((f) => f("DELETE", null, { id: m.id })); },
+    async usage() { return 0; },
+    subscribe(on) { subs.push(on); return () => (subs = subs.filter((f) => f !== on)); },
+  };
+}
+
+const chatApi = SUPABASE_URL && SUPABASE_KEY ? realApi() : demoApi();
+
+/* ── 화면 ── */
+function chatPage() {
+  return `<section class="chat" id="chat">
+    <div class="chat-top">
+      <div><b>북한산 포럼 대화방</b><span id="chat-who"></span></div>
+      <div class="chat-tools" id="chat-tools" hidden>
+        <span id="chat-usage"></span>
+      </div>
+    </div>
+    ${chatApi.demo ? `<p class="chat-demo">미리보기 모드예요. 서버를 연결하기 전이라 대화가 저장되지 않아요. (입장 코드는 4글자 이상 아무거나 넣어 보세요)</p>` : ""}
+    <div class="chat-body" id="chat-body"><p class="chat-wait">불러오는 중…</p></div>
+    <form class="chat-input" id="chat-form" hidden>
+      <label class="chat-plus" title="사진·영상 올리기" aria-label="사진·영상 올리기">＋
+        <input type="file" id="chat-file" accept="image/*,video/*" hidden />
+      </label>
+      <textarea id="chat-text" rows="1" maxlength="2000" placeholder="메시지를 입력하세요" aria-label="메시지"></textarea>
+      <button type="submit" class="chat-send">보내기</button>
+    </form>
+  </section>
+  <div class="viewer" id="viewer" hidden><img alt="" /><button type="button" aria-label="닫기">✕</button></div>`;
+}
+
+const pad = (n) => String(n).padStart(2, "0");
+const dayKey = (d) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+const dayLabel = (d) => `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 ${"일월화수목금토"[d.getDay()]}요일`;
+const timeLabel = (d) => { const h = d.getHours(); return `${h < 12 ? "오전" : "오후"} ${h % 12 || 12}:${pad(d.getMinutes())}`; };
+const linkify = (s) => esc(s).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>').replace(/\n/g, "<br>");
+const fmtMB = (b) => (b / 1048576 >= 100 ? Math.round(b / 1048576) : (b / 1048576).toFixed(1)) + "MB";
+
+function chatError(e) {
+  const m = String((e && (e.message || e.error_description)) || e);
+  if (m.includes("wrong_code")) return "입장 코드가 맞지 않아요. 대문자·소문자도 똑같이 넣어 주세요.";
+  if (m.includes("too_many_tries")) return "코드를 너무 많이 틀렸어요. 1시간 뒤에 다시 해 보거나 관리자에게 문의해 주세요.";
+  if (/anonymous/i.test(m)) return "서버 설정이 아직 안 끝났어요. (관리자: Supabase에서 Anonymous sign-ins를 켜 주세요)";
+  if (/fetch|network/i.test(m)) return "인터넷 연결을 확인해 주세요.";
+  if (/exceeded|too large|maximum allowed size/i.test(m)) return `파일이 너무 커요. 영상은 ${CHAT.maxVideoMB}MB까지 올릴 수 있어요.`;
+  return "문제가 생겼어요: " + m;
+}
+
+async function shrinkPhoto(file) {
+  try {
+    const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
+    const k = Math.min(1, CHAT.photoMaxPx / Math.max(bmp.width, bmp.height));
+    const cv = document.createElement("canvas");
+    cv.width = Math.round(bmp.width * k); cv.height = Math.round(bmp.height * k);
+    cv.getContext("2d").drawImage(bmp, 0, 0, cv.width, cv.height);
+    const blob = await new Promise((r) => cv.toBlob(r, "image/jpeg", 0.82));
+    return blob ? new File([blob], "photo.jpg", { type: "image/jpeg" }) : file;
+  } catch { return file; }
+}
+
+let chatStop = null;
+async function startChat() {
+  const $ = (id) => document.getElementById(id);
+  const body = $("chat-body"), form = $("chat-form"), text = $("chat-text"), fileIn = $("chat-file");
+  const header = document.querySelector("header");
+  const fit = () => document.documentElement.style.setProperty("--head", header.offsetHeight + "px");
+  fit(); addEventListener("resize", fit);
+
+  let me = null, list = [], urls = {}, oldest = null, more = true;
+
+  // 입장 화면
+  const showJoin = (msg = "") => {
+    body.innerHTML = `<form class="chat-join" id="chat-join">
+      <h3>회원 대화방</h3>
+      <p>관리자에게 받은 <b>입장 코드</b>를 넣어 주세요.<br>방 ID 뒤에 내 비밀번호를 붙여 쓰면 돼요. (예: <b>Aa</b> + <b>4821</b> → <b>Aa4821</b>)<br>기기마다 처음 한 번만 하면 돼요.</p>
+      <label>입장 코드<input name="code" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required /></label>
+      <p class="chat-err" role="alert">${esc(msg)}</p>
+      <button type="submit">입장하기</button>
+    </form>`;
+    $("chat-join").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const f = e.target, btn = f.querySelector("button");
+      btn.disabled = true; btn.textContent = "확인 중…";
+      try { me = await chatApi.join(f.code.value.trim()); await enter(); }
+      catch (err) { showJoin(chatError(err)); }
+    });
+  };
+
+  const bubble = (m) => {
+    const mine = me && m.user_id === me.uid;
+    const d = new Date(m.created_at);
+    let media = "";
+    if (m.media_path) {
+      if (m.media_pruned) media = `<div class="chat-gone">오래되어 정리된 ${m.media_type === "video" ? "영상" : "사진"}이에요</div>`;
+      else if (m.media_type === "video") media = `<video src="${esc(urls[m.media_path] || "")}" controls playsinline preload="metadata"></video>`;
+      else media = `<img src="${esc(urls[m.media_path] || "")}" alt="${esc(m.name)}님이 올린 사진" loading="lazy" data-zoom />`;
+    }
+    return `<div class="msg${mine ? " mine" : ""}" data-id="${m.id}">
+      ${mine ? "" : `<div class="ava" aria-hidden="true">${esc((m.name || "?").slice(0, 1))}</div>`}
+      <div class="msg-main">
+        ${mine ? "" : `<div class="msg-name">${esc(m.name)}</div>`}
+        <div class="msg-row">
+          <div class="msg-box">${media}${m.body ? `<div class="msg-text">${linkify(m.body)}</div>` : ""}</div>
+          <div class="msg-meta">${mine ? `<button type="button" class="msg-del" data-del="${m.id}">삭제</button>` : ""}<time>${timeLabel(d)}</time></div>
+        </div>
+      </div>
+    </div>`;
+  };
+
+  const draw = (keepBottom) => {
+    const nearBottom = body.scrollHeight - body.scrollTop - body.clientHeight < 120;
+    const prevH = body.scrollHeight, prevTop = body.scrollTop;
+    let html = more ? `<button type="button" class="chat-more" id="chat-more">이전 대화 보기</button>` : "";
+    if (!list.length) html += `<p class="chat-wait">아직 대화가 없어요. 첫 인사를 남겨 보세요!</p>`;
+    let last = "";
+    list.forEach((m) => {
+      const d = new Date(m.created_at), k = dayKey(d);
+      if (k !== last) { html += `<div class="chat-day"><span>${dayLabel(d)}</span></div>`; last = k; }
+      html += bubble(m);
+    });
+    body.innerHTML = html;
+    if (keepBottom === "top") body.scrollTop = body.scrollHeight - prevH + prevTop;
+    else if (keepBottom || nearBottom) body.scrollTop = body.scrollHeight;
+  };
+
+  const needUrls = async (rows) => {
+    const paths = rows.filter((m) => m.media_path && !m.media_pruned && !urls[m.media_path]).map((m) => m.media_path);
+    Object.assign(urls, await chatApi.urls(paths));
+  };
+
+  const refreshUsage = async () => {
+    if (chatApi.demo) return;
+    try {
+      const b = await chatApi.usage();
+      $("chat-usage").textContent = `사진·영상 ${fmtMB(b)} / ${CHAT.storageGB}GB`;
+    } catch {}
+  };
+
+  const enter = async () => {
+    $("chat-who").textContent = ` · ${me.name}`;
+    $("chat-tools").hidden = false; form.hidden = false;
+    list = await chatApi.list();
+    more = list.length >= CHAT.pageSize;
+    oldest = list.length ? list[0].id : null;
+    await needUrls(list);
+    draw(true);
+    refreshUsage();
+    chatStop = chatApi.subscribe(async (type, row, old) => {
+      if (type === "INSERT" && !list.some((m) => m.id === row.id)) {
+        await needUrls([row]);
+        if (!list.some((m) => m.id === row.id)) { list.push(row); draw(); }
+      }
+      if (type === "DELETE") { list = list.filter((m) => m.id !== old.id); draw(); }
+      if (type === "UPDATE") { list = list.map((m) => (m.id === row.id ? row : m)); draw(); }
+    });
+  };
+
+  // 이전 대화, 삭제, 사진 크게 보기
+  body.addEventListener("click", async (e) => {
+    if (e.target.id === "chat-more") {
+      e.target.disabled = true;
+      const older = await chatApi.list(oldest);
+      more = older.length >= CHAT.pageSize;
+      if (older.length) { oldest = older[0].id; await needUrls(older); list = older.concat(list); }
+      draw("top");
+    }
+    const del = e.target.dataset && e.target.dataset.del;
+    if (del) {
+      const m = list.find((x) => String(x.id) === del);
+      if (m && confirm("이 메시지를 지울까요? 지우면 되돌릴 수 없어요.")) {
+        try { await chatApi.remove(m); list = list.filter((x) => x !== m); draw(); refreshUsage(); }
+        catch (err) { alert(chatError(err)); }
+      }
+    }
+    if (e.target.matches("img[data-zoom]")) {
+      const v = $("viewer"); v.querySelector("img").src = e.target.src; v.hidden = false;
+    }
+  });
+  $("viewer").addEventListener("click", () => ($("viewer").hidden = true));
+  // 사진이 늦게 뜨면 맨 아래 위치 유지
+  body.addEventListener("load", (e) => {
+    if (e.target.tagName === "IMG" && body.scrollHeight - body.scrollTop - body.clientHeight < 400) body.scrollTop = body.scrollHeight;
+  }, true);
+
+  // 보내기
+  const grow = () => { text.style.height = "auto"; text.style.height = Math.min(text.scrollHeight, 140) + "px"; };
+  text.addEventListener("input", grow);
+  text.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing && matchMedia("(pointer: fine)").matches) { e.preventDefault(); form.requestSubmit(); }
+  });
+  let sending = false;
+  const send = async (txt, file, kind) => {
+    sending = true;
+    const tmp = document.createElement("p");
+    tmp.className = "chat-sending"; tmp.textContent = file ? (kind === "video" ? "영상 올리는 중…" : "사진 올리는 중…") : "보내는 중…";
+    body.appendChild(tmp); body.scrollTop = body.scrollHeight;
+    try {
+      const row = await chatApi.send(txt, file, kind);
+      await needUrls([row]);
+      if (!list.some((m) => m.id === row.id)) list.push(row);
+      list.sort((x, y) => x.id - y.id);
+      draw(true);
+      if (file) refreshUsage();
+      return true;
+    } catch (err) { tmp.remove(); alert(chatError(err)); return false; }
+    finally { sending = false; }
+  };
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const v = text.value.trim();
+    if (!v || sending) return;
+    if (await send(v)) { text.value = ""; grow(); }
+    text.focus();
+  });
+  fileIn.addEventListener("change", async () => {
+    const f = fileIn.files[0]; fileIn.value = "";
+    if (!f || sending) return;
+    if (f.type.startsWith("video/")) {
+      if (f.size > CHAT.maxVideoMB * 1048576) {
+        alert(`영상은 ${CHAT.maxVideoMB}MB(휴대폰으로 약 20~30초)까지 올릴 수 있어요.\n긴 영상은 유튜브에 올리고 링크를 보내 주세요.`);
+        return;
+      }
+      send(null, f, "video");
+    } else if (f.type.startsWith("image/")) {
+      send(null, await shrinkPhoto(f), "image");
+    } else alert("사진이나 영상만 올릴 수 있어요.");
+  });
+
+  try { me = await chatApi.me(); me ? await enter() : showJoin(); }
+  catch (err) { body.innerHTML = `<p class="chat-wait">${esc(chatError(err))}</p>`; }
+}
+function stopChat() { if (chatStop) { chatStop(); chatStop = null; } }
+
+// ── 주소(#/...)에 따라 페이지 바꾸기 ──
+function render() {
+  clearInterval(timer);
+  player.pause();
+  stopChat();
+  const path = (location.hash.replace(/^#/, "") || "/").toLowerCase();
+  let html, nav;
+  if (path === "/" || path === "") { html = home(); nav = "home"; }
+  else if (path === "/bb") { html = forum(); nav = "bb"; }
+  else if (path === "/aa" || path === "/aa/aaa") { html = trips("aaa"); nav = "aa"; }
+  else if (path === "/aa/aab") { html = trips("aab"); nav = "aa"; }
+  else if (path === "/cc") { html = events(); nav = "cc"; }
+  else if (path === "/chat") { html = chatPage(); nav = "chat"; }
+  else { html = notFound(); nav = ""; }
+  document.getElementById("view").innerHTML = html;
+  document.querySelectorAll("nav.menu a").forEach((a) => {
+    const on = a.dataset.nav === nav;
+    a.classList.toggle("active", on);
+    if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  window.scrollTo(0, 0);
+  document.body.classList.toggle("chat-mode", nav === "chat");
+  if (nav === "home") startShow();
+  if (nav === "chat") startChat();
+}
+window.addEventListener("hashchange", render);
+render();
+</script>
+</body>
 </html>
