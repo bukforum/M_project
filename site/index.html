@@ -509,13 +509,18 @@ function realApi() {
       const me = must(await c.rpc("chat_me"));
       return me ? { uid, name: me.name, key: me.key } : null;
     },
-    async join(code) {
+    async join(code, name) {
       const c = await load();
       let { data } = await c.auth.getSession();
       if (!data.session) data = must(await c.auth.signInAnonymously());
       uid = (data.session || data).user.id;
-      const n = must(await c.rpc("chat_join", { p_code: code }));
+      // 이름을 넣었으면 '모두 같은 코드 + 이름', 비웠으면 '내 개인 코드'로 입장
+      const n = name
+        ? must(await c.rpc("chat_join_shared", { p_code: code, p_name: name }))
+        : must(await c.rpc("chat_join", { p_code: code }));
       if (!n) throw new Error("wrong_code");
+      if (n === "!wrong_code") throw new Error("wrong_code");
+      if (n === "!no_name") throw new Error("no_name");
       const me = must(await c.rpc("chat_me"));
       return { uid, name: n, key: me && me.key };
     },
@@ -578,7 +583,7 @@ function demoApi() {
   return {
     demo: true,
     async me() { return me; },
-    async join(code) { if (code.length < 4) throw new Error("wrong_code"); me = { uid: "me", name: "나(미리보기)", key: "me" }; return me; },
+    async join(code, name) { if (code.length < 4) throw new Error("wrong_code"); me = { uid: "me", name: name || "나(미리보기)", key: "me" }; return me; },
     async list(beforeId) { return beforeId ? [] : msgs.slice(); },
     async urls(paths) { const o = {}; paths.forEach((p) => (o[p] = p)); return o; },
     async send(body, file, kind) {
@@ -626,6 +631,7 @@ const fmtMB = (b) => (b / 1048576 >= 100 ? Math.round(b / 1048576) : (b / 104857
 function chatError(e) {
   const m = String((e && (e.message || e.error_description)) || e);
   if (m.includes("wrong_code")) return "입장 코드가 맞지 않아요. 대문자·소문자도 똑같이 넣어 주세요.";
+  if (m.includes("no_name")) return "등록된 이름이 아니에요. 관리자에게 등록된 이름 그대로 넣어 주세요.";
   if (m.includes("too_many_tries")) return "코드를 너무 많이 틀렸어요. 1시간 뒤에 다시 해 보거나 관리자에게 문의해 주세요.";
   if (/anonymous/i.test(m)) return "서버 설정이 아직 안 끝났어요. (관리자: Supabase에서 Anonymous sign-ins를 켜 주세요)";
   if (/fetch|network/i.test(m)) return "인터넷 연결을 확인해 주세요.";
@@ -659,8 +665,9 @@ async function startChat() {
   const showJoin = (msg = "") => {
     body.innerHTML = `<form class="chat-join" id="chat-join">
       <h3>회원 대화방</h3>
-      <p>관리자에게 받은 <b>입장 코드</b>를 넣어 주세요.<br>방 ID 뒤에 내 비밀번호를 붙여 쓰면 돼요. (예: <b>Aa</b> + <b>4821</b> → <b>Aa4821</b>)<br>기기마다 처음 한 번만 하면 돼요.</p>
+      <p>단톡방에 안내된 <b>입장 코드</b>와 <b>내 이름</b>을 넣어 주세요.<br>이름은 회원 명단에 등록된 이름 그대로 넣어요. (예: 김철수)<br>기기마다 처음 한 번만 하면 돼요.</p>
       <label>입장 코드<input name="code" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required /></label>
+      <label>내 이름<input name="name" maxlength="20" autocomplete="name" placeholder="예: 김철수" /></label>
       <p class="chat-err" role="alert">${esc(msg)}</p>
       <button type="submit">입장하기</button>
     </form>`;
@@ -668,7 +675,7 @@ async function startChat() {
       e.preventDefault();
       const f = e.target, btn = f.querySelector("button");
       btn.disabled = true; btn.textContent = "확인 중…";
-      try { me = await chatApi.join(f.code.value.trim()); await enter(); }
+      try { me = await chatApi.join(f.code.value.trim(), f.name.value.trim()); await enter(); }
       catch (err) { showJoin(chatError(err)); }
     });
   };
