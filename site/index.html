@@ -200,6 +200,8 @@
   .chat-join input { min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid #c3d0c9; font: inherit; font-size: 18px; }
   .chat-join button { min-height: 52px; border-radius: 12px; border: 0; background: var(--pine); color: #fff; font: inherit; font-size: 18px; font-weight: 700; cursor: pointer; }
   .chat-err { color: #b3261e !important; min-height: 1em; }
+  .chat-leave { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; color: var(--ink); }
+  .chat-leave:hover { background: var(--soft); }
   .viewer { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.9); display: grid; place-items: center; }
   .viewer[hidden] { display: none; }
   .viewer img { max-width: 96vw; max-height: 92vh; object-fit: contain; }
@@ -560,6 +562,7 @@ function realApi() {
       must(await c.from("chat_messages").delete().eq("id", m.id));
     },
     async usage() { return must(await (await load()).rpc("chat_media_usage")) || 0; },
+    async leave() { const c = await load(); await c.auth.signOut(); uid = null; },
     subscribe(on) {
       const ch = sb.channel("chat-room")
         .on("postgres_changes", { event: "*", schema: "public", table: "chat_messages" }, (p) => on(p.eventType, p.new, p.old))
@@ -593,6 +596,7 @@ function demoApi() {
     },
     async remove(m) { const i = msgs.findIndex((x) => x.id === m.id); if (i >= 0) msgs.splice(i, 1); subs.forEach((f) => f("DELETE", null, { id: m.id })); },
     async usage() { return 0; },
+    async leave() { me = null; },
     subscribe(on) { subs.push(on); return () => (subs = subs.filter((f) => f !== on)); },
   };
 }
@@ -606,6 +610,7 @@ function chatPage() {
       <div><b>북한산 포럼 대화방</b><span id="chat-who"></span></div>
       <div class="chat-tools" id="chat-tools" hidden>
         <span id="chat-usage"></span>
+        <button type="button" class="chat-leave" id="chat-leave">나가기</button>
       </div>
     </div>
     ${chatApi.demo ? `<p class="chat-demo">미리보기 모드예요. 서버를 연결하기 전이라 대화가 저장되지 않아요. (입장 코드는 4글자 이상 아무거나 넣어 보세요)</p>` : ""}
@@ -662,12 +667,12 @@ async function startChat() {
   let me = null, list = [], urls = {}, oldest = null, more = true;
 
   // 입장 화면
-  const showJoin = (msg = "") => {
+  const showJoin = (msg = "", keep = {}) => {
     body.innerHTML = `<form class="chat-join" id="chat-join">
       <h3>회원 대화방</h3>
       <p>단톡방에 안내된 <b>입장 코드</b>와 <b>내 이름</b>을 넣어 주세요.<br>이름은 회원 명단에 등록된 이름 그대로 넣어요. (예: 김철수)<br>기기마다 처음 한 번만 하면 돼요.</p>
-      <label>입장 코드<input name="code" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required /></label>
-      <label>내 이름<input name="name" maxlength="20" autocomplete="name" placeholder="예: 김철수" /></label>
+      <label>입장 코드<input name="code" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required value="${esc(keep.code || "")}" /></label>
+      <label>내 이름<input name="name" maxlength="20" autocomplete="name" placeholder="예: 김철수" value="${esc(keep.name || "")}" /></label>
       <p class="chat-err" role="alert">${esc(msg)}</p>
       <button type="submit">입장하기</button>
     </form>`;
@@ -675,8 +680,9 @@ async function startChat() {
       e.preventDefault();
       const f = e.target, btn = f.querySelector("button");
       btn.disabled = true; btn.textContent = "확인 중…";
-      try { me = await chatApi.join(f.code.value.trim(), f.name.value.trim()); await enter(); }
-      catch (err) { showJoin(chatError(err)); }
+      const keep = { code: f.code.value.trim(), name: f.name.value.trim() };
+      try { me = await chatApi.join(keep.code, keep.name); await enter(); }
+      catch (err) { showJoin(chatError(err), keep); }
     });
   };
 
@@ -819,6 +825,17 @@ async function startChat() {
     } else if (f.type.startsWith("image/")) {
       send(null, await shrinkPhoto(f), "image");
     } else alert("사진이나 영상만 올릴 수 있어요.");
+  });
+
+  // 나가기 (이 기기에서만 나가요. 쓴 글과 사진은 그대로 남아요.)
+  $("chat-leave").addEventListener("click", async () => {
+    if (!confirm("이 기기에서 대화방을 나갈까요?\n쓴 글과 사진은 그대로 남아요. 다시 들어오려면 입장 코드를 넣으면 돼요.")) return;
+    try { await chatApi.leave(); } catch (err) { console.warn(err); }
+    stopChat();
+    me = null; list = []; urls = {}; oldest = null; more = true;
+    $("chat-who").textContent = "";
+    $("chat-tools").hidden = true; form.hidden = true;
+    showJoin();
   });
 
   try { me = await chatApi.me(); me ? await enter() : showJoin(); }
