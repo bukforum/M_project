@@ -665,7 +665,7 @@ const fmtMB = (b) => (b / 1048576 >= 100 ? Math.round(b / 1048576) : (b / 104857
 function chatError(e) {
   const m = String((e && (e.message || e.error_description)) || e);
   if (m.includes("wrong_code")) return "입장 코드가 맞지 않아요. 대문자·소문자도 똑같이 넣어 주세요.";
-  if (m.includes("bad_name")) return "이름을 넣어 주세요. (20자까지)";
+  if (m.includes("bad_name")) return "이름 칸에 아무 글자나 넣어 주세요. (예: 산사랑)";
   if (m.includes("admin_name")) return "관리자 이름이에요. 관리자는 아래 '관리자 입장'으로 들어와 주세요.";
   if (m.includes("too_many_tries")) return "코드를 너무 많이 틀렸어요. 1시간 뒤에 다시 해 보거나 관리자에게 문의해 주세요.";
   if (/anonymous/i.test(m)) return "서버 설정이 아직 안 끝났어요. (관리자: Supabase에서 Anonymous sign-ins를 켜 주세요)";
@@ -700,8 +700,8 @@ async function startChat() {
   const showJoin = (msg = "", keep = {}) => {
     body.innerHTML = `<form class="chat-join" id="chat-join">
       <h3>💬 북한산 대화방</h3>
-      <p>대화방에서 쓸 <b>이름</b>만 넣으면 바로 들어가요.<br>이 기기에서는 처음 한 번만 하면 돼요.</p>
-      <label>내 이름<input name="name" maxlength="20" autocomplete="name" placeholder="예: 김철수" value="${esc(keep.name || "")}" /></label>
+      <p>대화방에서 쓸 <b>이름</b>만 넣으면 바로 들어가요.<br><b>본인 이름이 아니어도 괜찮아요.</b> 별명이나 아무 글자나 넣어도 돼요.<br>이 기기에서는 처음 한 번만 하면 돼요.</p>
+      <label>내 이름 (아무 글자나 OK)<input name="name" maxlength="20" autocomplete="nickname" placeholder="예: 산사랑, 김철수" value="${esc(keep.name || "")}" /></label>
       <details class="admin-in"${keep.code ? " open" : ""}><summary>관리자 입장</summary>
         <label>관리자 코드<input name="code" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(keep.code || "")}" /></label>
       </details>
