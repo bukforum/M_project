@@ -6,6 +6,12 @@
 <meta name="theme-color" content="#13291f" />
 <meta name="description" content="북한산 포럼 - 산을 좋아하는 사람들의 주말 산행 모임" />
 <title>북한산 포럼</title>
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="icon-192.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="북한산 대화방" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -135,9 +141,18 @@
   .intro strong { color: var(--accent); }
 
   /* ── 대화방 ── */
-  .home-chat { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 40px; }
+  .home-chat { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px 28px; margin-top: 40px; }
   .home-chat h3 { margin: 0 0 4px; }
   .home-chat p { margin: 0; }
+  .home-chat-text { flex: 1 1 260px; display: grid; gap: 12px; justify-items: start; }
+  .chat-tile { display: grid; justify-items: center; gap: 6px; text-decoration: none; color: var(--ink); font-weight: 700; }
+  .chat-tile img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 6px 16px rgba(19,41,31,.25); transition: transform .15s; }
+  .chat-tile:hover img { transform: translateY(-3px); }
+  .install-btn[hidden] { display: none; }
+  .howto summary { cursor: pointer; font-weight: 700; color: var(--pine); min-height: 44px; display: flex; align-items: center; }
+  .howto ol { margin: 4px 0 0; padding-left: 22px; display: grid; gap: 8px; color: var(--ink); }
+  .admin-in summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  .admin-in label { margin-top: 8px; }
   .btn {
     display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px;
     background: var(--pine); color: #fff; font-weight: 700; text-decoration: none; border: 0; font: inherit; font-weight: 700; cursor: pointer;
@@ -333,8 +348,22 @@ function home() {
       <p class="lead">산을 좋아하는 사람들이 함께하는 주말(토요일) 산행 모임으로 2002년도 출발하였습니다.</p>
       <p class="intro">현재는 각기 다른 여러 친구들의 <strong>즐거운 산행 장소</strong>가 되고 있습니다.</p>
       <section class="card home-chat">
-        <div><h3>💬 회원 대화방</h3><p>산행 약속, 사진, 짧은 영상을 회원끼리 나눠요.</p></div>
-        <a class="btn" href="#/chat">대화방 들어가기</a>
+        <a class="chat-tile" href="#/chat" aria-label="대화방 들어가기">
+          <img src="icon-192.png" alt="" width="96" height="96" />
+          <span>대화방</span>
+        </a>
+        <div class="home-chat-text">
+          <h3>대화방</h3>
+          <p>아이콘을 누르면 바로 들어가요. 처음 한 번만 이름을 넣어요.<br>산행 약속, 사진, 짧은 영상을 나눠요.</p>
+          <button type="button" class="btn install-btn" id="install-btn" hidden>📱 휴대폰 바탕화면에 아이콘 만들기</button>
+          <details class="howto">
+            <summary>📱 휴대폰 바탕화면에 대화방 아이콘 만들기</summary>
+            <ol>
+              <li>위의 <b>대화방 아이콘</b>을 눌러 대화방을 여세요.</li>
+              <li><b>갤럭시:</b> 오른쪽 위(또는 아래) <b>메뉴 ⋮ / ≡</b> → <b>홈 화면에 추가</b><br><b>아이폰:</b> 아래쪽 <b>공유 버튼 ⬆︎</b> → <b>홈 화면에 추가</b></li>
+            </ol>
+          </details>
+        </div>
       </section>
     </main>`;
 }
@@ -509,22 +538,22 @@ function realApi() {
       if (!data.session) return null;
       uid = data.session.user.id;
       const me = must(await c.rpc("chat_me"));
-      return me ? { uid, name: me.name, key: me.key } : null;
+      return me ? { uid, name: me.name, key: me.key, admin: !!me.admin } : null;
     },
     async join(code, name) {
       const c = await load();
       let { data } = await c.auth.getSession();
       if (!data.session) data = must(await c.auth.signInAnonymously());
       uid = (data.session || data).user.id;
-      // 이름을 넣었으면 '모두 같은 코드 + 이름', 비웠으면 '내 개인 코드'로 입장
-      const n = name
-        ? must(await c.rpc("chat_join_shared", { p_code: code, p_name: name }))
-        : must(await c.rpc("chat_join", { p_code: code }));
+      // 관리자 코드를 넣었으면 관리자로, 아니면 이름만으로 입장
+      const n = code
+        ? must(await c.rpc("chat_join", { p_code: code }))
+        : must(await c.rpc("chat_join_open", { p_name: name }));
       if (!n) throw new Error("wrong_code");
-      if (n === "!wrong_code") throw new Error("wrong_code");
-      if (n === "!no_name") throw new Error("no_name");
+      if (n === "!bad_name") throw new Error("bad_name");
+      if (n === "!admin_name") throw new Error("admin_name");
       const me = must(await c.rpc("chat_me"));
-      return { uid, name: n, key: me && me.key };
+      return { uid, name: (me && me.name) || n, key: me && me.key, admin: !!(me && me.admin) };
     },
     async list(beforeId) {
       const c = await load();
@@ -586,7 +615,7 @@ function demoApi() {
   return {
     demo: true,
     async me() { return me; },
-    async join(code, name) { if (code.length < 4) throw new Error("wrong_code"); me = { uid: "me", name: name || "나(미리보기)", key: "me" }; return me; },
+    async join(code, name) { if (!code && !name) throw new Error("bad_name"); me = { uid: "me", name: code ? "관리자(미리보기)" : name, key: "me", admin: !!code }; return me; },
     async list(beforeId) { return beforeId ? [] : msgs.slice(); },
     async urls(paths) { const o = {}; paths.forEach((p) => (o[p] = p)); return o; },
     async send(body, file, kind) {
@@ -613,7 +642,7 @@ function chatPage() {
         <button type="button" class="chat-leave" id="chat-leave">나가기</button>
       </div>
     </div>
-    ${chatApi.demo ? `<p class="chat-demo">미리보기 모드예요. 서버를 연결하기 전이라 대화가 저장되지 않아요. (입장 코드는 4글자 이상 아무거나 넣어 보세요)</p>` : ""}
+    ${chatApi.demo ? `<p class="chat-demo">미리보기 모드예요. 서버를 연결하기 전이라 대화가 저장되지 않아요. (이름은 아무거나 넣어 보세요)</p>` : ""}
     <div class="chat-body" id="chat-body"><p class="chat-wait">불러오는 중…</p></div>
     <form class="chat-input" id="chat-form" hidden>
       <label class="chat-plus" title="사진·영상 올리기" aria-label="사진·영상 올리기">＋
@@ -636,7 +665,8 @@ const fmtMB = (b) => (b / 1048576 >= 100 ? Math.round(b / 1048576) : (b / 104857
 function chatError(e) {
   const m = String((e && (e.message || e.error_description)) || e);
   if (m.includes("wrong_code")) return "입장 코드가 맞지 않아요. 대문자·소문자도 똑같이 넣어 주세요.";
-  if (m.includes("no_name")) return "등록된 이름이 아니에요. 관리자에게 등록된 이름 그대로 넣어 주세요.";
+  if (m.includes("bad_name")) return "이름을 넣어 주세요. (20자까지)";
+  if (m.includes("admin_name")) return "관리자 이름이에요. 관리자는 아래 '관리자 입장'으로 들어와 주세요.";
   if (m.includes("too_many_tries")) return "코드를 너무 많이 틀렸어요. 1시간 뒤에 다시 해 보거나 관리자에게 문의해 주세요.";
   if (/anonymous/i.test(m)) return "서버 설정이 아직 안 끝났어요. (관리자: Supabase에서 Anonymous sign-ins를 켜 주세요)";
   if (/fetch|network/i.test(m)) return "인터넷 연결을 확인해 주세요.";
@@ -669,10 +699,12 @@ async function startChat() {
   // 입장 화면
   const showJoin = (msg = "", keep = {}) => {
     body.innerHTML = `<form class="chat-join" id="chat-join">
-      <h3>회원 대화방</h3>
-      <p>단톡방에 안내된 <b>입장 코드</b>와 <b>내 이름</b>을 넣어 주세요.<br>이름은 회원 명단에 등록된 이름 그대로 넣어요. (예: 김철수)<br>기기마다 처음 한 번만 하면 돼요.</p>
-      <label>입장 코드<input name="code" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required value="${esc(keep.code || "")}" /></label>
+      <h3>💬 북한산 대화방</h3>
+      <p>대화방에서 쓸 <b>이름</b>만 넣으면 바로 들어가요.<br>이 기기에서는 처음 한 번만 하면 돼요.</p>
       <label>내 이름<input name="name" maxlength="20" autocomplete="name" placeholder="예: 김철수" value="${esc(keep.name || "")}" /></label>
+      <details class="admin-in"${keep.code ? " open" : ""}><summary>관리자 입장</summary>
+        <label>관리자 코드<input name="code" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(keep.code || "")}" /></label>
+      </details>
       <p class="chat-err" role="alert">${esc(msg)}</p>
       <button type="submit">입장하기</button>
     </form>`;
@@ -702,7 +734,7 @@ async function startChat() {
         ${mine ? "" : `<div class="msg-name">${esc(m.name)}</div>`}
         <div class="msg-row">
           <div class="msg-box">${media}${m.body ? `<div class="msg-text">${linkify(m.body)}</div>` : ""}</div>
-          <div class="msg-meta">${mine ? `<button type="button" class="msg-del" data-del="${m.id}">삭제</button>` : ""}<time>${timeLabel(d)}</time></div>
+          <div class="msg-meta">${mine || (me && me.admin) ? `<button type="button" class="msg-del" data-del="${m.id}">삭제</button>` : ""}<time>${timeLabel(d)}</time></div>
         </div>
       </div>
     </div>`;
@@ -843,6 +875,16 @@ async function startChat() {
 }
 function stopChat() { if (chatStop) { chatStop(); chatStop = null; } }
 
+// ── 휴대폰 바탕화면에 아이콘 만들기 (지원하는 폰에서는 버튼 한 번으로) ──
+let installEvent = null;
+addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvent = e; showInstall(); });
+function showInstall() {
+  const b = document.getElementById("install-btn");
+  if (!b || !installEvent) return;
+  b.hidden = false;
+  b.onclick = async () => { installEvent.prompt(); await installEvent.userChoice; installEvent = null; b.hidden = true; };
+}
+
 // ── 주소(#/...)에 따라 페이지 바꾸기 ──
 function render() {
   clearInterval(timer);
@@ -865,7 +907,7 @@ function render() {
   });
   window.scrollTo(0, 0);
   document.body.classList.toggle("chat-mode", nav === "chat");
-  if (nav === "home") startShow();
+  if (nav === "home") { startShow(); showInstall(); }
   if (nav === "chat") startChat();
 }
 window.addEventListener("hashchange", render);
